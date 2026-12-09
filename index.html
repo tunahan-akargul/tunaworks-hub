@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tunaworks | Projects by Tunahan Akargül</title>
+    <meta name="description" content="Tunahan Akargül, Software Developer & Game Developer. Building games and web applications with passion. Explore my projects, games, websites." />
+    <meta name="theme-color" content="#059669" />
+    <link rel="canonical" href="https://tunaworks.site/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tunaworks.site/" />
+    <meta property="og:title" content="Tunaworks | Projects by Tunahan Akargül" />
+    <meta property="og:description" content="Building games and web applications with passion. Explore my projects, games, websites." />
+    <meta name="twitter:card" content="summary" />
+
+    <script>
+      // Apply the saved theme before first paint to avoid a flash
+      try {
+        var t = localStorage.getItem('theme')
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
