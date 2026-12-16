@@ -40,37 +40,43 @@ void main() {
   float acc = 0.;
   for (int i = 0; i < 6; i++) {
     float k = float(i);
-    float vc = (k - 2.5) * 118. + (uMouse.x - .5) * (24. + k * 22.) + sin(uTime * .3 + k * 1.7) * 9.;
-    float hw = 54. + 12. * sin(k * 2.3 + 1.);
     float slide = mu * .3 + sin(uTime * .22 + k * 2.1) * 18.;
     float a = -290. + 60. * sin(k * 1.9) + slide;
     float b = 290. + 70. * cos(k * 1.3) + slide;
+    float along = clamp((u - a) / (b - a), 0., 1.);
 
-    float dv = (v - vc) / hw;
-    float onS = 1. - smoothstep(.96, 1., abs(dv));
-    float tA = (u - a) / 210.;
-    float tB = (b - u) / 180.;
-    float cov = step(grain, pow(clamp(tA, 0., 1.), 1.4)) * step(grain, pow(clamp(tB, 0., 1.), 1.4));
-    float al = onS * cov;
+    // each slab gets its own silhouette: bent spine, tapered or blunt ends, slanted cuts
+    float bend = sin(k * 1.3 + .5) * 34. * (along - .5) * (along - .5) * 4.;
+    float vc = (k - 2.5) * 104. + (uMouse.x - .5) * (24. + k * 22.) + sin(uTime * .3 + k * 1.7) * 9. + bend;
+    float tp = .5 + .5 * sin(k * 2.7);
+    float blade = mix(.2, 1., smoothstep(0., .5, along)) * mix(.2, 1., smoothstep(0., .5, 1. - along));
+    float hw = (44. + 10. * sin(k * 2.3 + 1.)) * mix(1., blade, tp);
+    float dv = (v - vc) / max(hw, 1.);
+    float slant = (mod(k, 2.) < 1. ? 1. : -1.) * (50. + 30. * sin(k * 3.1));
+    float ue = u - dv * slant;
+
+    float onS = 1. - smoothstep(.95, 1., abs(dv));
+    float fade = smoothstep(0., 1., (ue - a) / 230.) * smoothstep(0., 1., (b - ue) / 200.);
+    float al = onS * fade;
     if (al <= 0.) continue;
 
     float face = smoothstep(-1., 1., dv);
-    float along = clamp((u - a) / (b - a), 0., 1.);
+    float ua = clamp((ue - a) / (b - a), 0., 1.);
     vec2 g = vec2(u - mu, v - mv);
     float glow = exp(-dot(g, g) / (2. * 240. * 240.));
 
-    vec3 deep = vec3(.50, .02, .07);
-    vec3 mid = vec3(.93, .11, .20);
-    vec3 hi = vec3(1., .42, .48);
-    float t = face * .7 + (1. - along) * .5 + glow * .55;
-    vec3 f = mix(deep, mid, smoothstep(0., .85, t));
-    f = mix(f, hi, smoothstep(.8, 1.15, t) * .65);
-    f = mix(f, vec3(.05, .08, .20), (1. - smoothstep(0., .5, tA)) * .6 * (1. - uLight));
+    vec3 deep = vec3(.36, .02, .06);
+    vec3 mid = vec3(.80, .09, .17);
+    vec3 hi = vec3(.96, .30, .36);
+    float t = face * .65 + (1. - ua) * .4 + glow * .45;
+    vec3 f = mix(deep, mid, smoothstep(0., .9, t));
+    f = mix(f, hi, smoothstep(.85, 1.2, t) * .5);
+    f += (grain - .5) * .02; // tiny dither, only to avoid banding
 
     col = f * al + col * (1. - al);
     acc = al + acc * (1. - al);
   }
-  float o = mix(1., .6, uLight);
+  float o = mix(.92, .5, uLight);
   gl_FragColor = vec4(col * o, acc * o);
 }`
 

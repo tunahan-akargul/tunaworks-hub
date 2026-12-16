@@ -162,11 +162,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </TransitionGroup>
       <p v-if="!results.length" class="empty">No projects match “{{ query }}”.</p>
 
-      <p class="hints" aria-hidden="true">
-        <span><kbd class="key">↑</kbd><kbd class="key">↓</kbd> navigate</span>
-        <span><kbd class="key">⏎</kbd> open</span>
-        <span><kbd class="key">esc</kbd> clear</span>
-      </p>
     </main>
 
     <div v-reveal><SkillsMarquee /></div>
@@ -314,16 +309,6 @@ h1 {
 
 .empty { text-align: center; color: var(--muted); padding: 64px 0; margin: 0; }
 
-.hints {
-  display: flex;
-  justify-content: center;
-  gap: 22px;
-  margin: 40px 0 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--muted);
-}
-.hints span { display: inline-flex; align-items: center; gap: 6px; }
 
 /* footer */
 .footer {
@@ -347,6 +332,5 @@ h1 {
   .links { display: none; }
   .hero { padding-top: 130px; }
   .grid { grid-template-columns: 1fr; }
-  .hints { display: none; }
 }
 </style>
