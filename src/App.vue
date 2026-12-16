@@ -86,7 +86,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <header class="nav-wrap">
       <nav class="nav" aria-label="Main">
         <a class="brand" href="/" aria-label="Tunaworks home">
-          <img src="/favicon.svg" alt="" width="20" height="20" />
+          <img src="/logo.png" alt="" width="22" height="22" />
           <span>tunaworks</span>
         </a>
         <div class="links">
