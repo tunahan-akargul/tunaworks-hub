@@ -1,24 +1,38 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { platformLabel, type Project } from '../data/projects'
+import type { Project } from '../data/projects'
 
 const props = defineProps<{ projects: Project[] }>()
 
-const AUTOPLAY_MS = 5500
+const AUTOPLAY_MS = 6500
 const active = ref(0)
 const paused = ref(false)
 
 const current = computed(() => props.projects[active.value])
+const titleWords = computed(() => current.value.title.split(' '))
+// the description starts once the last title word has landed
+const descDelay = computed(() => 160 + titleWords.value.length * 90 + 120)
 
-function go(i: number) {
-  active.value = (i + props.projects.length) % props.projects.length
-}
+const go = (i: number) => (active.value = (i + props.projects.length) % props.projects.length)
 const next = () => go(active.value + 1)
 </script>
 
 <template>
-  <section class="slider" aria-label="Project showcase" @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false">
-    <div class="stage" :class="{ glow: !!current.glow }" :style="current.glow ? { '--glow': current.glow } : undefined">
+  <section class="slider" aria-label="Project showcase">
+    <component
+      :is="current.url ? 'a' : 'div'"
+      class="stage"
+      :class="{ glow: !!current.glow, link: !!current.url }"
+      :style="current.glow ? { '--glow': current.glow } : undefined"
+      :href="current.url"
+      :target="current.url ? '_blank' : undefined"
+      :rel="current.url ? 'noopener' : undefined"
+      :aria-label="current.url ? `Open ${current.title}` : undefined"
+      @mouseenter="paused = true"
+      @mouseleave="paused = false"
+      @focusin="paused = true"
+      @focusout="paused = false"
+    >
       <div class="viewport">
         <img
           v-for="(p, i) in projects"
@@ -29,43 +43,39 @@ const next = () => go(active.value + 1)
           :loading="i < 2 ? 'eager' : 'lazy'"
           decoding="async"
         />
-      </div>
-    </div>
+        <div class="scrim" aria-hidden="true" />
 
-    <div class="caption">
-      <div class="text">
-        <h3>{{ current.title }}</h3>
-        <p>{{ current.description }}</p>
-      </div>
-      <div class="side">
-        <ul class="meta">
-          <li class="platform">{{ platformLabel[current.platform] }}</li>
-          <li v-for="t in current.tags" :key="t">{{ t }}</li>
-        </ul>
-        <a v-if="current.url" class="open" :href="current.url" target="_blank" rel="noopener">
-          Open {{ current.title }}
-          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" /></svg>
-        </a>
-        <span v-else class="archived">Archived · no longer available</span>
-      </div>
-    </div>
+        <Transition name="txt" mode="out-in">
+          <div :key="current.id" class="copy">
+            <h3>
+              <template v-for="(w, i) in titleWords" :key="i"><span class="w" :style="{ '--i': i }">{{ w }}</span>{{ ' ' }}</template>
+            </h3>
+            <p :style="{ '--d': `${descDelay}ms` }">{{ current.description }}</p>
+          </div>
+        </Transition>
 
-    <div class="tabs" role="tablist">
+        <span v-if="current.url" class="go" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5" /></svg>
+        </span>
+      </div>
+    </component>
+
+    <div class="dots" role="tablist" aria-label="Choose a project">
       <button
         v-for="(p, i) in projects"
         :key="p.id"
         type="button"
         role="tab"
-        class="tab"
+        class="dot"
         :class="{ on: i === active }"
         :aria-selected="i === active"
+        :aria-label="`Show ${p.title}`"
         @click="go(i)"
       >
-        {{ p.title }}
         <i
           v-if="i === active"
-          :key="`${active}`"
-          class="bar"
+          :key="active"
+          class="fill"
           :style="{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }"
           @animationend="next"
         />
@@ -75,27 +85,34 @@ const next = () => go(active.value + 1)
 </template>
 
 <style scoped>
-.slider { display: flex; flex-direction: column; gap: 24px; }
+.slider { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 
 .stage {
+  display: block;
+  width: 100%;
   padding: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  transition: border-color 0.4s, box-shadow 0.4s;
+  transition: border-color 0.5s, box-shadow 0.5s;
 }
+.stage.link { cursor: pointer; }
 .stage.glow {
   border-color: color-mix(in srgb, var(--glow) 45%, transparent);
   box-shadow: 0 0 60px -14px color-mix(in srgb, var(--glow) 50%, transparent);
 }
+
 .viewport {
   position: relative;
-  aspect-ratio: 16 / 7.4;
+  aspect-ratio: 16 / 7.6;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--bg);
+  background: #07080a;
+  isolation: isolate;
 }
+
+/* slow zoom while shown, crossfade between slides; the zoom resets only after the fade ends */
 .viewport img {
   position: absolute;
   inset: 0;
@@ -104,57 +121,67 @@ const next = () => go(active.value + 1)
   object-fit: cover;
   object-position: top;
   opacity: 0;
-  transform: scale(1.015);
-  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: scale(1);
+  transition: opacity 0.9s ease, transform 0s linear 0.9s;
 }
-.viewport img.on { opacity: 1; transform: none; }
-
-.caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; min-height: 92px; padding: 0 6px; }
-.text { flex: 1 1 340px; max-width: 560px; }
-h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
-.text p { margin: 0; color: var(--muted); font-size: 15px; }
-.side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; flex: 0 1 auto; }
-.meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.platform { color: var(--accent); }
-.open {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background: var(--light-btn);
-  color: var(--on-light);
-  font-size: 14px;
-  font-weight: 500;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
-  transition: opacity 0.15s;
+.viewport img.on {
+  opacity: 1;
+  transform: scale(1.09);
+  transition: opacity 0.9s ease, transform 8s linear;
 }
-.open:hover { opacity: 0.85; }
-.archived { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 
-.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tab {
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 6, 8, 0.94) 0%, rgba(5, 6, 8, 0.62) 34%, rgba(5, 6, 8, 0) 68%);
+  pointer-events: none;
+}
+
+.copy { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(18px, 3.4vw, 40px); color: #fff; }
+h3 { margin: 0 0 8px; font-size: clamp(26px, 4.4vw, 46px); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; }
+.w { display: inline-block; animation: word 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(160ms + var(--i) * 90ms) backwards; }
+p { margin: 0; max-width: 520px; font-size: clamp(13px, 1.5vw, 16px); line-height: 1.5; color: rgba(255, 255, 255, 0.78); animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) backwards; }
+@keyframes word { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } }
+
+.txt-leave-active { transition: opacity 0.3s ease, transform 0.3s ease; }
+.txt-leave-to { opacity: 0; transform: translateY(-6px); }
+
+.go {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(10, 11, 14, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  transition: transform 0.2s, background 0.2s;
+}
+.stage.link:hover .go { transform: translate(2px, -2px); background: rgba(10, 11, 14, 0.8); }
+
+.dots { display: flex; align-items: center; gap: 8px; }
+.dot {
   position: relative;
-  flex: none;
-  padding: 9px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 14px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border-strong);
   cursor: pointer;
   overflow: hidden;
-  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.2s;
 }
-.tab:hover { color: var(--text); border-color: var(--border-strong); }
-.tab.on { color: var(--text); background: var(--surface-2); border-color: var(--border-strong); }
-.bar {
+.dot:hover { background: var(--muted); }
+.dot.on { width: 30px; }
+.fill {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
+  inset: 0;
   background: var(--accent);
   transform-origin: left;
   animation: fill linear forwards;
@@ -162,8 +189,7 @@ h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.03em
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @media (max-width: 720px) {
-  .side { align-items: flex-start; }
-  .meta { justify-content: flex-start; }
-  .viewport { aspect-ratio: 16 / 10; }
+  .viewport { aspect-ratio: 4 / 3; }
+  p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
 </style>
