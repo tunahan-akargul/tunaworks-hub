@@ -26,7 +26,7 @@ const items = computed<Item[]>(() => [
       run: () => (p.url!.includes('.tunaworks.site') ? (location.href = p.url!) : window.open(p.url, '_blank', 'noopener')),
     })),
   { id: 'portfolio', group: 'Links', label: 'Open portfolio', hint: 'tunahanakargul.site', run: go('https://www.tunahanakargul.site') },
-  { id: 'contact', group: 'Links', label: 'Get in touch', hint: 'Portfolio', run: go('https://www.tunahanakargul.site/#/contact') },
+  { id: 'email', group: 'Links', label: 'Send an email', hint: 'tuna.akargul@gmail.com', run: () => (location.href = 'mailto:tuna.akargul@gmail.com') },
   { id: 'github', group: 'Links', label: 'GitHub', hint: 'tunahan-akargul', run: go('https://github.com/tunahan-akargul') },
   { id: 'linkedin', group: 'Links', label: 'LinkedIn', hint: 'tunahan-akargul', run: go('https://www.linkedin.com/in/tunahan-akargul/') },
   {
@@ -35,6 +35,13 @@ const items = computed<Item[]>(() => [
     label: theme.value === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
     hint: 'Theme',
     run: toggleTheme,
+  },
+  {
+    id: 'copy-email',
+    group: 'Actions',
+    label: 'Copy email address',
+    hint: 'tuna.akargul@gmail.com',
+    run: () => navigator.clipboard?.writeText('tuna.akargul@gmail.com').catch(() => {}),
   },
   {
     id: 'copy',

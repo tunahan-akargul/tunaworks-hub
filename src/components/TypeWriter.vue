@@ -50,7 +50,13 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 10px;
   margin: 0;
-  min-height: 28px;
+  min-height: 34px;
+  padding: 4px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   font-size: 15px;
   color: var(--muted);

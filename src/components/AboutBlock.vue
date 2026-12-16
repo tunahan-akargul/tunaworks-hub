@@ -8,7 +8,7 @@
     </p>
     <div class="links">
       <a class="btn" href="https://www.tunahanakargul.site" target="_blank" rel="noopener">Visit my portfolio</a>
-      <a class="ghost" href="https://www.tunahanakargul.site/#/contact" target="_blank" rel="noopener">Get in touch</a>
+      <a class="ghost" href="mailto:tuna.akargul@gmail.com">Email me</a>
       <a class="ghost" href="https://github.com/tunahan-akargul" target="_blank" rel="noopener">GitHub</a>
       <a class="ghost" href="https://www.linkedin.com/in/tunahan-akargul/" target="_blank" rel="noopener">LinkedIn</a>
     </div>

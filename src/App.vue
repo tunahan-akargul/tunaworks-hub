@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AboutBlock from './components/AboutBlock.vue'
+import HeroBeams from './components/HeroBeams.vue'
 import CommandPalette from './components/CommandPalette.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import SkillsMarquee from './components/SkillsMarquee.vue'
@@ -122,9 +123,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
     <section class="hero">
       <div class="grid-bg" aria-hidden="true" />
-      <div class="beams" aria-hidden="true">
-        <i v-for="n in 8" :key="n" :class="`b${n}`" />
-      </div>
+      <HeroBeams />
       <div class="hero-inner">
         <img class="avatar enter" src="/images/profile.webp" alt="Tunahan Akargül" width="56" height="56" />
         <h1>
@@ -193,6 +192,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .nav-wrap { position: fixed; inset: 16px 16px auto; z-index: 20; display: flex; justify-content: center; pointer-events: none; }
 .nav {
   pointer-events: auto;
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -205,6 +205,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   border: 1px solid var(--border);
   border-radius: 14px;
 }
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: 14px;
+  background: conic-gradient(from var(--swirl), transparent 0 68%, color-mix(in srgb, var(--accent) 70%, transparent) 86%, var(--text) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: swirl 5s linear infinite;
+}
+@property --swirl { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes swirl { to { --swirl: 360deg; } }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -0.02em; font-size: 15px; }
 .brand img { border-radius: 6px; }
 .links { display: flex; gap: 4px; }
@@ -238,7 +253,7 @@ h1 {
 .w { display: inline-block; animation: word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(150ms + var(--i) * 80ms) backwards; }
 @keyframes word { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } }
 
-/* background: a faint grid plus beams that hang from the nav bar and share its width */
+/* background: a faint grid under the WebGL light slabs */
 .grid-bg {
   position: absolute;
   inset: 0 0 auto;
@@ -250,43 +265,6 @@ h1 {
   mask-image: radial-gradient(ellipse 60% 70% at 50% 18%, #000 0%, transparent 100%);
   pointer-events: none;
 }
-.beams {
-  position: absolute;
-  top: 78px;
-  left: 50%;
-  width: min(720px, calc(100% - 32px));
-  height: 460px;
-  transform: translateX(-50%);
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 96%), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 96%), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-composite: intersect;
-}
-.beams i {
-  position: absolute;
-  top: -10%;
-  height: 135%;
-  background: linear-gradient(to bottom, var(--accent) 0%, color-mix(in srgb, var(--accent) 55%, transparent) 35%, transparent 78%);
-  transform: rotate(24deg);
-  transform-origin: top;
-  opacity: var(--o);
-  animation: beam var(--t) ease-in-out var(--s) infinite alternate;
-}
-.b1 { left: 22%; width: 10px; --o: 0.7;  --t: 7s;  --s: -2s; }
-.b2 { left: 31%; width: 40px; --o: 0.35; --t: 9s;  --s: -5s; }
-.b3 { left: 41%; width: 6px;  --o: 0.9;  --t: 6s;  --s: -1s; }
-.b4 { left: 52%; width: 76px; --o: 0.28; --t: 11s; --s: -7s; }
-.b5 { left: 62%; width: 12px; --o: 0.8;  --t: 8s;  --s: -3s; }
-.b6 { left: 73%; width: 36px; --o: 0.4;  --t: 10s; --s: -6s; }
-.b7 { left: 84%; width: 8px;  --o: 0.7;  --t: 7.5s; --s: -4s; }
-.b8 { left: 96%; width: 54px; --o: 0.3;  --t: 12s; --s: -8s; }
-@keyframes beam {
-  from { translate: -22px 0; opacity: calc(var(--o) * 0.55); }
-  to   { translate: 22px 0;  opacity: var(--o); }
-}
-:root[data-theme='light'] .beams { opacity: 0.6; }
 
 /* projects */
 .projects { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 24px 80px; }
