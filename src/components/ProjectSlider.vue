@@ -9,7 +9,7 @@ const active = ref(0)
 const paused = ref(false)
 const title = ref('')
 const desc = ref('')
-const typing = ref<'title' | 'desc'>('title')
+const descIn = ref(false)
 
 const current = computed(() => props.projects[active.value])
 
@@ -20,20 +20,16 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 let run = 0
 
-// erase what is there, then type the new title and description like the hero line
+// the title is erased and typed again like the hero line; the description fades in after it
 async function write(p: Project) {
   const id = ++run
   if (reduced) {
     title.value = p.title
     desc.value = p.description
+    descIn.value = true
     return
   }
-  typing.value = 'desc'
-  while (desc.value && id === run) {
-    desc.value = desc.value.slice(0, Math.max(0, desc.value.length - 4))
-    await sleep(8)
-  }
-  typing.value = 'title'
+  descIn.value = false
   while (title.value && id === run) {
     title.value = title.value.slice(0, -1)
     await sleep(18)
@@ -42,12 +38,11 @@ async function write(p: Project) {
     title.value = p.title.slice(0, i)
     await sleep(55)
   }
+  if (id !== run) return
   await sleep(120)
-  typing.value = 'desc'
-  for (let i = 1; i <= p.description.length && id === run; i++) {
-    desc.value = p.description.slice(0, i)
-    await sleep(10)
-  }
+  if (id !== run) return
+  desc.value = p.description
+  descIn.value = true
 }
 
 watch(active, () => write(current.value))
@@ -57,6 +52,12 @@ onBeforeUnmount(() => run++)
 
 <template>
   <section class="slider" aria-label="Project showcase">
+    <div class="copy" aria-hidden="true">
+      <h3>{{ title }}<span class="caret" /></h3>
+      <p :class="{ in: descIn }">{{ desc }}</p>
+    </div>
+    <span class="sr">{{ current.title }}. {{ current.description }}</span>
+
     <component
       :is="current.url ? 'a' : 'div'"
       class="stage"
@@ -81,14 +82,6 @@ onBeforeUnmount(() => run++)
           :loading="i < 2 ? 'eager' : 'lazy'"
           decoding="async"
         />
-        <div class="scrim" aria-hidden="true" />
-
-        <div class="copy" aria-hidden="true">
-          <h3>{{ title }}<span v-if="typing === 'title'" class="caret" /></h3>
-          <p>{{ desc }}<span v-if="typing === 'desc'" class="caret" /></p>
-        </div>
-        <span class="sr">{{ current.title }}. {{ current.description }}</span>
-
         <span v-if="current.url" class="go" aria-hidden="true">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5" /></svg>
         </span>
@@ -120,7 +113,7 @@ onBeforeUnmount(() => run++)
 </template>
 
 <style scoped>
-.slider { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.slider { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
 
 .stage {
   display: block;
@@ -165,35 +158,31 @@ onBeforeUnmount(() => run++)
   transition: opacity 0.9s ease, transform 8s linear;
 }
 
-.scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(5, 6, 8, 0.94) 0%, rgba(5, 6, 8, 0.66) 36%, rgba(5, 6, 8, 0) 72%);
-  pointer-events: none;
-}
-
-.copy { position: absolute; top: 0; left: 0; right: 56px; padding: clamp(18px, 3.2vw, 36px); color: #fff; }
+.copy { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 680px; margin-bottom: 6px; text-align: center; }
 h3 {
-  margin: 0 0 12px;
-  min-height: 1.15em;
+  margin: 0 0 14px;
+  min-height: 1.2em;
   font-family: 'Unbounded Variable', var(--font-sans);
-  font-size: clamp(21px, 3.5vw, 36px);
+  font-size: clamp(24px, 4.2vw, 42px);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--accent);
 }
+.caret { display: inline-block; width: 0.45em; height: 0.9em; margin-left: 4px; vertical-align: -0.08em; background: var(--accent); animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 p {
   margin: 0;
-  max-width: 540px;
-  min-height: 3em;
-  font-family: var(--font-mono);
-  font-size: clamp(12px, 1.35vw, 15px);
+  min-height: 3.2em;
+  font-size: clamp(14px, 1.6vw, 17px);
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--muted);
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, filter 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.caret { display: inline-block; width: 0.5em; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: currentColor; animation: blink 1.05s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+p.in { opacity: 1; filter: none; transform: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .go {
@@ -240,6 +229,6 @@ p {
 
 @media (max-width: 720px) {
   .viewport { aspect-ratio: 4 / 3; }
-  p { max-width: none; }
+  p { min-height: 5em; }
 }
 </style>
