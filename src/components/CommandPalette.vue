@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { platformLabel, projects } from '../data/projects'
 import { theme, toggleTheme } from '../theme'
 
 const emit = defineEmits<{ close: [] }>()
+const router = useRouter()
 
 interface Item {
   id: string
-  group: 'Projects' | 'Links' | 'Actions'
+  group: 'Pages' | 'Projects' | 'Links' | 'Actions'
   label: string
   hint: string
   run: () => void
@@ -16,6 +18,9 @@ interface Item {
 const go = (url: string) => () => window.open(url, '_blank', 'noopener')
 
 const items = computed<Item[]>(() => [
+  { id: 'home', group: 'Pages', label: 'Home', hint: 'tunaworks.site', run: () => router.push('/') },
+  { id: 'games', group: 'Pages', label: 'Games', hint: 'All games', run: () => router.push('/games') },
+  { id: 'websites', group: 'Pages', label: 'Websites', hint: 'All websites', run: () => router.push('/websites') },
   ...projects
     .filter((p) => p.url)
     .map<Item>((p) => ({

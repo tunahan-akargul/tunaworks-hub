@@ -82,3 +82,5 @@ button { font: inherit; color: inherit; }
   font-size: 12px;
   line-height: 1;
 }
+
+@property --swirl { syntax: '<angle>'; inherits: false; initial-value: 0deg; }

@@ -12,7 +12,8 @@ export interface Project {
   status: Status
   image: string
   url?: string
-  featured?: boolean
+  /** Special projects get a glowing border in this color */
+  glow?: string
 }
 
 export const platformLabel: Record<Platform, string> = {
@@ -22,6 +23,19 @@ export const platformLabel: Record<Platform, string> = {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'apimeet',
+    title: 'ApiMeet',
+    description:
+      'One platform for API connections: ready-made templates, workflows and automation with schedulers.',
+    tags: ['Vue.js', 'API Integration', 'SaaS'],
+    category: 'website',
+    platform: 'web',
+    status: 'live',
+    image: '/images/apimeet.webp',
+    url: 'https://apimeet.com',
+    glow: '#22c55e',
+  },
   {
     id: 'picsap',
     title: 'Picsap',
@@ -33,7 +47,18 @@ export const projects: Project[] = [
     status: 'live',
     image: '/images/picsap.webp',
     url: 'https://picsap.tunaworks.site',
-    featured: true,
+  },
+  {
+    id: 'alt-f4-2d',
+    title: 'ALT F4 2D',
+    description:
+      'Looks innocent but tests your patience. It reached 5,000 downloads in 1.5 months. No longer on Google Play.',
+    tags: ['Unity', 'C#', 'Android'],
+    category: 'game',
+    platform: 'android',
+    status: 'archived',
+    image: '/images/alt-f4-2d.webp',
+    glow: '#3b9eff',
   },
   {
     id: 'wordwise',
@@ -48,18 +73,6 @@ export const projects: Project[] = [
     url: 'https://wordwise.tunaworks.site',
   },
   {
-    id: 'apimeet',
-    title: 'ApiMeet',
-    description:
-      'One platform for API connections: ready-made templates, workflows and automation with schedulers.',
-    tags: ['Vue.js', 'API Integration', 'SaaS'],
-    category: 'website',
-    platform: 'web',
-    status: 'live',
-    image: '/images/apimeet.webp',
-    url: 'https://apimeet.com',
-  },
-  {
     id: 'bunny-hop',
     title: 'Bunny Hop',
     description:
@@ -70,17 +83,6 @@ export const projects: Project[] = [
     status: 'live',
     image: '/images/bunny-hop.webp',
     url: 'https://tunahan-akargul.itch.io/bunny-hop',
-  },
-  {
-    id: 'alt-f4-2d',
-    title: 'ALT F4 2D',
-    description:
-      'Looks innocent but tests your patience. It reached 5,000 downloads in 1.5 months. No longer on Google Play.',
-    tags: ['Unity', 'C#', 'Android'],
-    category: 'game',
-    platform: 'android',
-    status: 'archived',
-    image: '/images/alt-f4-2d.webp',
   },
   {
     id: 'mulayim-firarda',
