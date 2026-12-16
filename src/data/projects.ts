@@ -25,4 +25,15 @@ export const projects: Project[] = [
     imageFit: 'contain',
     status: 'live',
   },
+  {
+    id: 'picsap',
+    title: 'Picsap',
+    description:
+      'Edit your photos right in the browser. Crop, change pixels, soften corners and convert files. Free, no ads, and your images never leave your device.',
+    tags: ['JavaScript', 'Canvas API', 'Web App'],
+    url: 'https://picsap.tunaworks.site',
+    image: '/images/picsap.webp',
+    imageFit: 'contain',
+    status: 'live',
+  },
 ]
