@@ -136,7 +136,7 @@ onBeforeUnmount(() => run++)
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #07080a;
+  background: var(--bg);
   isolation: isolate;
 }
 

@@ -129,7 +129,8 @@ onMounted(() => {
 
   const resize = () => {
     const r = el.getBoundingClientRect()
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+    // phones render the shader at 1x: the grain-free slabs are soft, so nobody can tell, and it is far cheaper
+    dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 720 ? 1 : 1.5)
     w = r.width
     h = r.height
     el.width = Math.max(1, Math.round(w * dpr))

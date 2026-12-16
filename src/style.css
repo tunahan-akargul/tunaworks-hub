@@ -84,3 +84,6 @@ button { font: inherit; color: inherit; }
 }
 
 @property --swirl { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* content for crawlers and no-JS visitors; Vue replaces it on mount */
+.seo-fallback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
