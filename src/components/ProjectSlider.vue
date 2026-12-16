@@ -1,20 +1,58 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Project } from '../data/projects'
 
 const props = defineProps<{ projects: Project[] }>()
 
-const AUTOPLAY_MS = 6500
+const AUTOPLAY_MS = 4500
 const active = ref(0)
 const paused = ref(false)
+const title = ref('')
+const desc = ref('')
+const typing = ref<'title' | 'desc'>('title')
 
 const current = computed(() => props.projects[active.value])
-const titleWords = computed(() => current.value.title.split(' '))
-// the description starts once the last title word has landed
-const descDelay = computed(() => 160 + titleWords.value.length * 90 + 120)
 
 const go = (i: number) => (active.value = (i + props.projects.length) % props.projects.length)
 const next = () => go(active.value + 1)
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+let run = 0
+
+// erase what is there, then type the new title and description like the hero line
+async function write(p: Project) {
+  const id = ++run
+  if (reduced) {
+    title.value = p.title
+    desc.value = p.description
+    return
+  }
+  typing.value = 'desc'
+  while (desc.value && id === run) {
+    desc.value = desc.value.slice(0, Math.max(0, desc.value.length - 4))
+    await sleep(8)
+  }
+  typing.value = 'title'
+  while (title.value && id === run) {
+    title.value = title.value.slice(0, -1)
+    await sleep(18)
+  }
+  for (let i = 1; i <= p.title.length && id === run; i++) {
+    title.value = p.title.slice(0, i)
+    await sleep(55)
+  }
+  await sleep(120)
+  typing.value = 'desc'
+  for (let i = 1; i <= p.description.length && id === run; i++) {
+    desc.value = p.description.slice(0, i)
+    await sleep(10)
+  }
+}
+
+watch(active, () => write(current.value))
+onMounted(() => write(current.value))
+onBeforeUnmount(() => run++)
 </script>
 
 <template>
@@ -45,14 +83,11 @@ const next = () => go(active.value + 1)
         />
         <div class="scrim" aria-hidden="true" />
 
-        <Transition name="txt" mode="out-in">
-          <div :key="current.id" class="copy">
-            <h3>
-              <template v-for="(w, i) in titleWords" :key="i"><span class="w" :style="{ '--i': i }">{{ w }}</span>{{ ' ' }}</template>
-            </h3>
-            <p :style="{ '--d': `${descDelay}ms` }">{{ current.description }}</p>
-          </div>
-        </Transition>
+        <div class="copy" aria-hidden="true">
+          <h3>{{ title }}<span v-if="typing === 'title'" class="caret" /></h3>
+          <p>{{ desc }}<span v-if="typing === 'desc'" class="caret" /></p>
+        </div>
+        <span class="sr">{{ current.title }}. {{ current.description }}</span>
 
         <span v-if="current.url" class="go" aria-hidden="true">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5" /></svg>
@@ -133,18 +168,33 @@ const next = () => go(active.value + 1)
 .scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(5, 6, 8, 0.94) 0%, rgba(5, 6, 8, 0.62) 34%, rgba(5, 6, 8, 0) 68%);
+  background: linear-gradient(to bottom, rgba(5, 6, 8, 0.94) 0%, rgba(5, 6, 8, 0.66) 36%, rgba(5, 6, 8, 0) 72%);
   pointer-events: none;
 }
 
-.copy { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(18px, 3.4vw, 40px); color: #fff; }
-h3 { margin: 0 0 8px; font-size: clamp(26px, 4.4vw, 46px); font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; }
-.w { display: inline-block; animation: word 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(160ms + var(--i) * 90ms) backwards; }
-p { margin: 0; max-width: 520px; font-size: clamp(13px, 1.5vw, 16px); line-height: 1.5; color: rgba(255, 255, 255, 0.78); animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) backwards; }
-@keyframes word { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } }
-
-.txt-leave-active { transition: opacity 0.3s ease, transform 0.3s ease; }
-.txt-leave-to { opacity: 0; transform: translateY(-6px); }
+.copy { position: absolute; top: 0; left: 0; right: 56px; padding: clamp(18px, 3.2vw, 36px); color: #fff; }
+h3 {
+  margin: 0 0 12px;
+  min-height: 1.15em;
+  font-family: 'Unbounded Variable', var(--font-sans);
+  font-size: clamp(21px, 3.5vw, 36px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+p {
+  margin: 0;
+  max-width: 540px;
+  min-height: 3em;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1.35vw, 15px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+.caret { display: inline-block; width: 0.5em; height: 1em; margin-left: 3px; vertical-align: -0.12em; background: currentColor; animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .go {
   position: absolute;
@@ -190,6 +240,6 @@ p { margin: 0; max-width: 520px; font-size: clamp(13px, 1.5vw, 16px); line-heigh
 
 @media (max-width: 720px) {
   .viewport { aspect-ratio: 4 / 3; }
-  p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  p { max-width: none; }
 }
 </style>
