@@ -23,6 +23,15 @@ const year = new Date().getFullYear()
 
   <main>
     <section class="hero container">
+      <img
+        class="avatar"
+        src="/images/profile.webp"
+        alt="Tunahan Akargül"
+        width="180"
+        height="180"
+        fetchpriority="high"
+      />
+      <div class="hero-text">
       <p class="eyebrow">Software Developer &amp; Game Developer</p>
       <h1>Hi, I'm <span class="accent">Tunahan Akargül</span>.</h1>
       <p class="lead">
@@ -31,6 +40,7 @@ const year = new Date().getFullYear()
       <div class="cta">
         <a class="btn primary" href="#projects">View projects</a>
         <a class="btn" href="https://tunahanakargul.site">About me</a>
+      </div>
       </div>
     </section>
 
@@ -101,7 +111,20 @@ const year = new Date().getFullYear()
 }
 
 .hero {
-  padding: clamp(4rem, 12vw, 8rem) 0 clamp(3rem, 8vw, 5rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  padding: clamp(3rem, 10vw, 6rem) 0 clamp(3rem, 8vw, 5rem);
+}
+.avatar {
+  flex-shrink: 0;
+  width: clamp(120px, 20vw, 180px);
+  height: clamp(120px, 20vw, 180px);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border: 3px solid var(--primary);
+  box-shadow: var(--shadow);
 }
 .eyebrow {
   margin: 0 0 1rem;
@@ -196,6 +219,12 @@ h2 {
   color: var(--primary);
 }
 
+@media (max-width: 640px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 @media (max-width: 480px) {
   .links {
     gap: 0.9rem;

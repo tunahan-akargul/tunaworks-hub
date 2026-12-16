@@ -7,7 +7,13 @@ defineProps<{ project: Project }>()
 <template>
   <a class="card" :href="project.url">
     <div class="media">
-      <img v-if="project.image" :src="project.image" :alt="`${project.title} screenshot`" loading="lazy" />
+      <img
+        v-if="project.image"
+        :src="project.image"
+        :alt="`${project.title} preview`"
+        :class="project.imageFit"
+        loading="lazy"
+      />
       <span v-else class="initial" aria-hidden="true">{{ project.title.charAt(0) }}</span>
     </div>
     <div class="body">
@@ -51,6 +57,10 @@ defineProps<{ project: Project }>()
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.media img.contain {
+  object-fit: contain;
+  padding: 0.75rem;
 }
 .initial {
   font-size: 3rem;
