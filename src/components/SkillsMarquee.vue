@@ -16,7 +16,8 @@ const skills = ['Unity', 'C#', 'JavaScript', 'TypeScript', 'Vue.js', 'HTML5', 'C
 .marquee {
   overflow: hidden;
   padding: 28px 0;
-  border-block: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  margin-bottom: 24px;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
