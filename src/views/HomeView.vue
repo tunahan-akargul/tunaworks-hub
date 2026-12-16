@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import AboutBlock from '../components/AboutBlock.vue'
 import HeroBeams from '../components/HeroBeams.vue'
 import ProjectSlider from '../components/ProjectSlider.vue'
 import SkillsMarquee from '../components/SkillsMarquee.vue'
@@ -43,7 +42,6 @@ const sites = projects.filter((p) => p.category === 'website').length
     </section>
 
     <div v-reveal><SkillsMarquee /></div>
-    <div v-reveal><AboutBlock /></div>
   </div>
 </template>
 
