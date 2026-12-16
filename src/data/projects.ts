@@ -53,7 +53,7 @@ export const projects: Project[] = [
     title: 'ALT F4 2D',
     description:
       'Looks innocent but tests your patience. It reached 5,000 downloads in 1.5 months. No longer on Google Play.',
-    tags: ['Unity', 'C#', 'Android'],
+    tags: ['Unity', 'C#'],
     category: 'game',
     platform: 'android',
     status: 'archived',
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     title: 'Bunny Hop',
     description:
       'A sweet little game for a tiring day. It fits into a busy workday, but it is not as easy as it looks.',
-    tags: ['Unity', 'C#', 'PC'],
+    tags: ['Unity', 'C#'],
     category: 'game',
     platform: 'pc',
     status: 'live',
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     title: 'Mülayim Firarda',
     description:
       'Mülayim escapes from prison and faces a long, dangerous road. My first game. No longer on Google Play.',
-    tags: ['Unity', 'C#', 'Android'],
+    tags: ['Unity', 'C#'],
     category: 'game',
     platform: 'android',
     status: 'archived',

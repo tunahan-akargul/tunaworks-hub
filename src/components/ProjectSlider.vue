@@ -90,7 +90,7 @@ const next = () => go(active.value + 1)
 }
 .viewport {
   position: relative;
-  aspect-ratio: 16 / 8.2;
+  aspect-ratio: 16 / 7.4;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 10px;
