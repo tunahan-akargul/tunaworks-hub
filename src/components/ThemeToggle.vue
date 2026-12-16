@@ -1,18 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-
-const theme = ref(document.documentElement.dataset.theme ?? 'dark')
-
-function toggle() {
-  theme.value = theme.value === 'dark' ? 'light' : 'dark'
-  document.documentElement.dataset.theme = theme.value
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.value === 'dark' ? '#07080a' : '#fafafa')
-  try { localStorage.setItem('theme', theme.value) } catch { /* storage unavailable */ }
-}
+import { theme, toggleTheme } from '../theme'
 </script>
 
 <template>
-  <button class="toggle" type="button" :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="toggle">
+  <button class="toggle" type="button" :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="toggleTheme">
     <svg v-if="theme === 'dark'" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />

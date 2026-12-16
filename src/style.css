@@ -10,6 +10,7 @@
   --on-light: #0b0c0e;
   --light-btn: #f2f2f3;
   --key-bg: linear-gradient(#1b1c21, #131418);
+  --grid: rgba(255, 255, 255, 0.045);
   --key-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 -1px 0 rgba(0, 0, 0, 0.5) inset, 0 1px 2px rgba(0, 0, 0, 0.5);
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -28,6 +29,7 @@
   --on-light: #ffffff;
   --light-btn: #0b0c0e;
   --key-bg: linear-gradient(#ffffff, #f1f1f2);
+  --grid: rgba(0, 0, 0, 0.06);
   --key-shadow: 0 1px 0 #fff inset, 0 -1px 0 rgba(0, 0, 0, 0.06) inset, 0 1px 2px rgba(0, 0, 0, 0.12);
   color-scheme: light;
 }
@@ -57,4 +59,26 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* scroll reveal: an animation (not a transition) so it never fights hover transitions */
+.reveal:not(.in) { opacity: 0; }
+.reveal.in { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--key-bg);
+  box-shadow: var(--key-shadow);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
 }
