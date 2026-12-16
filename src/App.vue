@@ -1,233 +1,322 @@
 <script setup lang="ts">
-import { projects } from './data/projects'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ProjectCard from './components/ProjectCard.vue'
 import ThemeToggle from './components/ThemeToggle.vue'
+import TypeWriter from './components/TypeWriter.vue'
+import { projects, type Category } from './data/projects'
 
-const year = new Date().getFullYear()
+type Filter = 'all' | Category
+
+const filters: { id: Filter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'game', label: 'Games' },
+  { id: 'website', label: 'Websites' },
+]
+
+const phrases = ['Hi there', 'You can look at my projects', 'Picsap', 'ALT F4 2D', 'WordWise']
+
+const query = ref('')
+const filter = ref<Filter>('all')
+const selected = ref(-1)
+const input = ref<HTMLInputElement | null>(null)
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+
+const counts = computed(() => ({
+  all: projects.length,
+  game: projects.filter((p) => p.category === 'game').length,
+  website: projects.filter((p) => p.category === 'website').length,
+}))
+
+const results = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  return projects.filter((p) => {
+    if (filter.value !== 'all' && p.category !== filter.value) return false
+    if (!q) return true
+    return [p.title, p.description, p.category, p.platform, ...p.tags].join(' ').toLowerCase().includes(q)
+  })
+})
+
+watch([query, filter], () => {
+  selected.value = query.value.trim() ? 0 : -1
+})
+
+function open(index: number) {
+  const p = results.value[index]
+  if (!p?.url) return
+  if (p.url.includes('.tunaworks.site')) location.href = p.url
+  else window.open(p.url, '_blank', 'noopener')
+}
+
+function onKey(e: KeyboardEvent) {
+  const mod = e.metaKey || e.ctrlKey
+  const typing = (e.target as HTMLElement)?.tagName === 'INPUT'
+  if ((mod && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+    e.preventDefault()
+    input.value?.focus()
+    input.value?.select()
+    return
+  }
+  if (e.key === 'Escape') {
+    query.value = ''
+    selected.value = -1
+    input.value?.blur()
+    return
+  }
+  const n = results.value.length
+  if (!n) return
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    e.preventDefault()
+    selected.value = (selected.value + 1) % n
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    e.preventDefault()
+    selected.value = selected.value <= 0 ? n - 1 : selected.value - 1
+  } else if (e.key === 'Enter' && selected.value >= 0) {
+    e.preventDefault()
+    open(selected.value)
+  } else return
+  nextTick(() => document.querySelector('.card.selected')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+}
+
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="/" aria-label="Tunaworks home">
-        <span class="logo" aria-hidden="true">T</span>
-        <span>tunaworks</span>
-      </a>
-      <nav class="links" aria-label="Main">
-        <a href="https://tunahanakargul.site">About me</a>
-        <a href="https://github.com/tunahan-akargul" rel="noopener">GitHub</a>
-        <ThemeToggle />
+  <div class="page">
+    <header class="nav-wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="/" aria-label="Tunaworks home">
+          <img src="/favicon.svg" alt="" width="20" height="20" />
+          <span>tunaworks</span>
+        </a>
+        <div class="links">
+          <a href="#projects">Projects</a>
+          <a href="https://github.com/tunahan-akargul" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="actions">
+          <ThemeToggle />
+          <a class="btn" href="https://www.tunahanakargul.site" target="_blank" rel="noopener">Portfolio</a>
+        </div>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section class="hero container">
-      <img
-        class="avatar"
-        src="/images/profile.webp"
-        alt="Tunahan Akargül"
-        width="180"
-        height="180"
-        fetchpriority="high"
-      />
-      <div class="hero-text">
-      <p class="eyebrow">Software Developer &amp; Game Developer</p>
-      <h1>Hi, I'm <span class="accent">Tunahan Akargül</span>.</h1>
-      <p class="lead">
-        Building games and web applications with passion. Explore my projects, games, websites.
+    <section class="hero">
+      <div class="beams" aria-hidden="true">
+        <i v-for="n in 7" :key="n" :class="`b${n}`" />
+      </div>
+      <div class="hero-inner">
+        <img class="avatar" src="/images/profile.webp" alt="Tunahan Akargül" width="56" height="56" />
+        <h1>Games and web apps,<br />built by Tunahan.</h1>
+        <TypeWriter :phrases="phrases" />
+      </div>
+    </section>
+
+    <main id="projects" class="projects">
+      <div class="launcher">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input ref="input" v-model="query" type="text" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-label="Search projects" />
+          <kbd class="key">{{ isMac ? '⌘' : 'Ctrl' }}</kbd><kbd class="key">K</kbd>
+        </label>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button v-for="f in filters" :key="f.id" type="button" :class="{ on: filter === f.id }" :aria-pressed="filter === f.id" @click="filter = f.id">
+            {{ f.label }} <span>{{ counts[f.id] }}</span>
+          </button>
+        </div>
+      </div>
+
+      <TransitionGroup v-if="results.length" name="list" tag="div" class="grid">
+        <ProjectCard v-for="(p, i) in results" :key="p.id" :project="p" :selected="i === selected" :eager="i < 2" />
+      </TransitionGroup>
+      <p v-else class="empty">No projects match “{{ query }}”.</p>
+
+      <p class="hints" aria-hidden="true">
+        <span><kbd class="key">↑</kbd><kbd class="key">↓</kbd> navigate</span>
+        <span><kbd class="key">⏎</kbd> open</span>
+        <span><kbd class="key">esc</kbd> clear</span>
       </p>
-      <div class="cta">
-        <a class="btn primary" href="#projects">View projects</a>
-        <a class="btn" href="https://tunahanakargul.site">About me</a>
-      </div>
-      </div>
-    </section>
+    </main>
 
-    <section id="projects" class="container projects">
-      <h2>Projects</h2>
-      <div v-if="projects.length" class="grid">
-        <ProjectCard v-for="p in projects" :key="p.id" :project="p" />
-      </div>
-      <div v-else class="empty">
-        <p>New projects are on the way. Check back soon.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© {{ year }} Tunahan Akargül</span>
-      <a href="https://tunahanakargul.site">tunahanakargul.site</a>
-    </div>
-  </footer>
+    <footer class="footer">
+      <span>© {{ new Date().getFullYear() }} Tunahan Akargül</span>
+      <span class="sep" />
+      <a href="https://www.tunahanakargul.site" target="_blank" rel="noopener">Portfolio</a>
+      <a href="https://github.com/tunahan-akargul" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+  </div>
 </template>
 
 <style scoped>
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  border-bottom: 1px solid var(--border);
-}
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 64px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-decoration: none;
-}
-.logo {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: var(--primary);
-  color: var(--on-primary);
-}
-.links {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-.links a {
-  text-decoration: none;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  transition: color 0.2s;
-}
-.links a:hover {
-  color: var(--primary);
-}
+.page { position: relative; min-height: 100vh; overflow-x: clip; }
 
-.hero {
-  display: flex;
+/* nav */
+.nav-wrap { position: fixed; inset: 16px 16px auto; z-index: 20; display: flex; justify-content: center; pointer-events: none; }
+.nav {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: clamp(1.5rem, 5vw, 3.5rem);
-  padding: clamp(3rem, 10vw, 6rem) 0 clamp(3rem, 8vw, 5rem);
+  width: 100%;
+  max-width: 720px;
+  padding: 8px 8px 8px 16px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
-.avatar {
-  flex-shrink: 0;
-  width: clamp(120px, 20vw, 180px);
-  height: clamp(120px, 20vw, 180px);
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 25%;
-  border: 3px solid var(--primary);
-  box-shadow: var(--shadow);
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -0.02em; font-size: 15px; }
+.links { display: flex; gap: 4px; }
+.links a { padding: 6px 12px; border-radius: 8px; font-size: 14px; color: var(--muted); transition: color 0.15s, background 0.15s; }
+.links a:hover { color: var(--text); background: var(--surface-2); }
+.actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--light-btn);
+  color: var(--on-light);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+  transition: opacity 0.15s;
 }
-.eyebrow {
-  margin: 0 0 1rem;
-  color: var(--primary);
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
+.btn:hover { opacity: 0.85; }
+
+/* hero */
+.hero { position: relative; padding: 168px 24px 72px; text-align: center; }
+.hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-strong); }
 h1 {
   margin: 0;
-  font-size: clamp(2.2rem, 6vw, 4rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-.accent {
-  color: var(--primary);
-}
-.lead {
-  max-width: 560px;
-  margin: 1.25rem 0 2rem;
-  font-size: 1.15rem;
-  color: var(--text-muted);
-}
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.btn {
-  display: inline-block;
-  padding: 0.7rem 1.4rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  font-size: clamp(38px, 7vw, 64px);
   font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.2s, background 0.2s;
-}
-.btn:hover {
-  border-color: var(--primary);
-}
-.btn.primary {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-}
-.btn.primary:hover {
-  background: var(--primary-hover);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
 }
 
-.projects {
-  padding-bottom: 5rem;
-  scroll-margin-top: 80px;
+.beams {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 620px;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 92%);
 }
-h2 {
-  margin: 0 0 1.5rem;
-  font-size: 1.6rem;
+.beams i {
+  position: absolute;
+  top: -30%;
+  height: 160%;
+  background: linear-gradient(to bottom, var(--accent) 0%, color-mix(in srgb, var(--accent) 55%, transparent) 30%, transparent 75%);
+  transform: rotate(24deg);
+  transform-origin: top;
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-.empty {
-  padding: 3rem 1.5rem;
-  text-align: center;
-  color: var(--text-muted);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-}
-.empty p {
-  margin: 0;
-}
+.b1 { left: 14%; width: 10px; opacity: 0.7; }
+.b2 { left: 22%; width: 34px; opacity: 0.5; }
+.b3 { left: 33%; width: 6px;  opacity: 0.9; }
+.b4 { left: 44%; width: 70px; opacity: 0.4; }
+.b5 { left: 56%; width: 12px; opacity: 0.85; }
+.b6 { left: 66%; width: 40px; opacity: 0.4; }
+.b7 { left: 78%; width: 8px;  opacity: 0.7; }
+:root[data-theme='light'] .beams { opacity: 0.7; }
 
-.footer {
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-.footer-inner {
+/* projects */
+.projects { max-width: 1040px; margin: 0 auto; padding: 0 24px 96px; }
+
+.launcher { max-width: 760px; margin: 0 auto 40px; display: flex; flex-direction: column; gap: 14px; }
+.search {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 1.5rem 0;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  height: 52px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  transition: border-color 0.15s;
 }
-.footer a {
-  text-decoration: none;
+.search:focus-within { border-color: var(--border-strong); color: var(--text); }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; }
+.search input::placeholder { color: var(--muted); }
+
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
-.footer a:hover {
-  color: var(--primary);
+.filters button span { font-family: var(--font-mono); font-size: 12px; opacity: 0.7; }
+.filters button:hover { color: var(--text); border-color: var(--border-strong); }
+.filters button.on { color: var(--text); background: var(--surface-2); border-color: var(--border-strong); }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid > :deep(.featured) { grid-column: 1 / -1; }
+
+.list-move, .list-enter-active, .list-leave-active { transition: opacity 0.2s, transform 0.2s; }
+.list-enter-from, .list-leave-to { opacity: 0; transform: translateY(6px); }
+.list-leave-active { position: absolute; }
+
+.empty { text-align: center; color: var(--muted); padding: 64px 0; margin: 0; }
+
+.hints {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 40px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.hints span { display: inline-flex; align-items: center; gap: 6px; }
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--key-bg);
+  box-shadow: var(--key-shadow);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 
-@media (max-width: 640px) {
-  .hero {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+/* footer */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
 }
-@media (max-width: 480px) {
-  .links {
-    gap: 0.9rem;
-  }
+.footer a:hover { color: var(--text); }
+.footer .sep { display: none; }
+
+@media (max-width: 720px) {
+  .nav { grid-template-columns: 1fr auto; }
+  .links { display: none; }
+  .hero { padding-top: 140px; }
+  .grid { grid-template-columns: 1fr; }
+  .hints { display: none; }
 }
 </style>

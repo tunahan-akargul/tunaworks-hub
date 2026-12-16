@@ -1,121 +1,117 @@
 <script setup lang="ts">
-import type { Project } from '../data/projects'
+import { computed } from 'vue'
+import { platformLabel, type Project } from '../data/projects'
 
-defineProps<{ project: Project }>()
+const props = defineProps<{ project: Project; selected?: boolean; eager?: boolean }>()
+
+const isLink = computed(() => !!props.project.url)
+const sameTab = computed(() => props.project.url?.includes('.tunaworks.site'))
 </script>
 
 <template>
-  <a class="card" :href="project.url">
-    <div class="media">
-      <img
-        v-if="project.image"
-        :src="project.image"
-        :alt="`${project.title} preview`"
-        :class="project.imageFit"
-        loading="lazy"
-      />
-      <span v-else class="initial" aria-hidden="true">{{ project.title.charAt(0) }}</span>
+  <component
+    :is="isLink ? 'a' : 'div'"
+    class="card"
+    :class="{ selected, featured: project.featured, archived: project.status === 'archived' }"
+    :href="project.url"
+    :target="isLink && !sameTab ? '_blank' : undefined"
+    :rel="isLink && !sameTab ? 'noopener' : undefined"
+    :data-id="project.id"
+  >
+    <div class="frame">
+      <img :src="project.image" :alt="`${project.title} screenshot`" :loading="eager ? 'eager' : 'lazy'" decoding="async" />
     </div>
+
     <div class="body">
       <div class="head">
         <h3>{{ project.title }}</h3>
-        <span class="status" :class="project.status">
-          {{ project.status === 'live' ? 'Live' : 'In progress' }}
-        </span>
+        <span v-if="project.status === 'archived'" class="badge">Archived</span>
+        <span v-else-if="selected" class="key" aria-hidden="true">⏎</span>
+        <svg v-else class="arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 11l6-6M6 5h5v5" />
+        </svg>
       </div>
-      <p>{{ project.description }}</p>
-      <ul class="tags">
-        <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
+      <p class="desc">{{ project.description }}</p>
+      <ul class="meta">
+        <li class="platform">{{ platformLabel[project.platform] }}</li>
+        <li v-for="t in project.tags" :key="t">{{ t }}</li>
       </ul>
     </div>
-  </a>
+  </component>
 </template>
 
 <style scoped>
 .card {
   display: flex;
   flex-direction: column;
-  text-decoration: none;
+  gap: 16px;
+  padding: 8px 8px 18px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: transform 0.2s, border-color 0.2s;
+  border-radius: 14px;
+  transition: border-color 0.2s, background 0.2s;
 }
-.card:hover {
-  transform: translateY(-3px);
-  border-color: var(--primary);
-}
-.media {
+a.card:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.card.selected { border-color: var(--accent); }
+
+.frame {
+  position: relative;
   aspect-ratio: 16 / 9;
-  background: var(--surface-2);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.archived .frame img { filter: grayscale(0.6) brightness(0.8); }
+
+.body { display: flex; flex-direction: column; gap: 8px; padding: 0 10px; flex: 1; }
+.head { display: flex; align-items: center; gap: 10px; }
+h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.arrow { margin-left: auto; color: var(--muted); transition: transform 0.2s, color 0.2s; }
+a.card:hover .arrow { color: var(--text); transform: translate(2px, -2px); }
+
+.badge, .key {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+.badge { padding: 4px 7px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); }
+.key {
   display: grid;
   place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--key-bg);
+  box-shadow: var(--key-shadow);
+  color: var(--text);
+  font-size: 12px;
 }
-.media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.media img.contain {
-  object-fit: contain;
-  padding: 0.75rem;
-}
-.initial {
-  font-size: 3rem;
-  font-weight: 700;
-  color: var(--primary);
-}
-.body {
-  padding: 1.1rem 1.25rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  flex: 1;
-}
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-h3 {
-  margin: 0;
-  font-size: 1.15rem;
-}
-p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  flex: 1;
-}
-.status {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  background: var(--surface-2);
-  color: var(--text-muted);
-}
-.status.live {
-  background: color-mix(in srgb, var(--primary) 15%, transparent);
-  color: var(--primary);
-}
-.tags {
+
+.desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+.meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 6px 14px;
+  margin: auto 0 0;
+  padding: 6px 0 0;
   list-style: none;
-  margin: 0;
-  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
 }
-.tags li {
-  font-size: 0.75rem;
-  padding: 0.15rem 0.6rem;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+.platform { color: var(--accent); }
+
+@media (min-width: 900px) {
+  .featured { flex-direction: row; align-items: stretch; padding: 8px; gap: 28px; }
+  .featured .frame { flex: 1.25; aspect-ratio: auto; min-height: 280px; }
+  .featured .body { flex: 1; justify-content: center; padding: 18px 18px 18px 0; gap: 12px; }
+  .featured h3 { font-size: 26px; letter-spacing: -0.03em; }
+  .featured .desc { font-size: 15px; }
+  .featured .meta { margin-top: 8px; }
 }
 </style>

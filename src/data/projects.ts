@@ -1,39 +1,108 @@
+export type Category = 'game' | 'website'
+export type Platform = 'android' | 'pc' | 'web'
+export type Status = 'live' | 'archived'
+
 export interface Project {
   id: string
   title: string
   description: string
   tags: string[]
-  /** Live URL, usually https://<name>.tunaworks.site */
-  url: string
-  /** Optional screenshot path under /public, e.g. /images/my-project.png */
-  image?: string
-  /** 'contain' for logos and icons, 'cover' (default) for screenshots */
-  imageFit?: 'cover' | 'contain'
-  status: 'live' | 'in-progress'
+  category: Category
+  platform: Platform
+  status: Status
+  image: string
+  url?: string
+  featured?: boolean
 }
 
-// Add one entry per project. The grid renders from this list.
+export const platformLabel: Record<Platform, string> = {
+  android: 'Android',
+  pc: 'PC',
+  web: 'Web',
+}
+
 export const projects: Project[] = [
-  {
-    id: 'wordwise',
-    title: 'WordWise',
-    description:
-      'Improve your vocabulary. Write words with their meanings, save them in your browser and review them anytime. Hide either side to test yourself.',
-    tags: ['JavaScript', 'HTML/CSS', 'Vocabulary'],
-    url: 'https://wordwise.tunaworks.site',
-    image: '/images/wordwise.webp',
-    imageFit: 'contain',
-    status: 'live',
-  },
   {
     id: 'picsap',
     title: 'Picsap',
     description:
-      'Edit your photos right in the browser. Crop, change pixels, soften corners and convert files. Free, no ads, and your images never leave your device.',
+      'Edit your photos online. Change the file type, resize, crop and round the corners. No ads, no payments, everything runs in your browser.',
     tags: ['JavaScript', 'Canvas API', 'Web App'],
-    url: 'https://picsap.tunaworks.site',
-    image: '/images/picsap.webp',
-    imageFit: 'contain',
+    category: 'website',
+    platform: 'web',
     status: 'live',
+    image: '/images/picsap.webp',
+    url: 'https://picsap.tunaworks.site',
+    featured: true,
+  },
+  {
+    id: 'wordwise',
+    title: 'WordWise',
+    description:
+      'Write down words with their meanings and review them any time. A simple vocabulary notebook for language learners.',
+    tags: ['JavaScript', 'HTML/CSS', 'Mobile Web'],
+    category: 'website',
+    platform: 'web',
+    status: 'live',
+    image: '/images/wordwise.webp',
+    url: 'https://wordwise.tunaworks.site',
+  },
+  {
+    id: 'apimeet',
+    title: 'ApiMeet',
+    description:
+      'One platform for API connections: ready-made templates, workflows and automation with schedulers.',
+    tags: ['Vue.js', 'API Integration', 'SaaS'],
+    category: 'website',
+    platform: 'web',
+    status: 'live',
+    image: '/images/apimeet.webp',
+    url: 'https://apimeet.com',
+  },
+  {
+    id: 'bunny-hop',
+    title: 'Bunny Hop',
+    description:
+      'A sweet little game for a tiring day. It fits into a busy workday, but it is not as easy as it looks.',
+    tags: ['Unity', 'C#', 'PC'],
+    category: 'game',
+    platform: 'pc',
+    status: 'live',
+    image: '/images/bunny-hop.webp',
+    url: 'https://tunahan-akargul.itch.io/bunny-hop',
+  },
+  {
+    id: 'alt-f4-2d',
+    title: 'ALT F4 2D',
+    description:
+      'Looks innocent but tests your patience. It reached 5,000 downloads in 1.5 months. No longer on Google Play.',
+    tags: ['Unity', 'C#', 'Android'],
+    category: 'game',
+    platform: 'android',
+    status: 'archived',
+    image: '/images/alt-f4-2d.webp',
+  },
+  {
+    id: 'mulayim-firarda',
+    title: 'Mülayim Firarda',
+    description:
+      'Mülayim escapes from prison and faces a long, dangerous road. My first game. No longer on Google Play.',
+    tags: ['Unity', 'C#', 'Android'],
+    category: 'game',
+    platform: 'android',
+    status: 'archived',
+    image: '/images/mulayim-firarda.webp',
+  },
+  {
+    id: 'todo-list',
+    title: 'To Do List',
+    description:
+      'My first website. A simple, clean to-do list to organize your tasks.',
+    tags: ['JavaScript', 'HTML/CSS', 'Utility'],
+    category: 'website',
+    platform: 'web',
+    status: 'live',
+    image: '/images/todo.webp',
+    url: 'https://www.tunahanakargul.site/todo/index.html',
   },
 ]
