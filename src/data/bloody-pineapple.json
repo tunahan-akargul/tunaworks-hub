@@ -35,87 +35,30 @@
   ],
   "closing": "Some rules exist for a reason. You're about to find out why.",
   "details": [
-    [
-      "Developer",
-      "Exodeep Studio"
-    ],
-    [
-      "Publisher",
-      "Exodeep Studio"
-    ],
-    [
-      "Genres",
-      "Action, Adventure, Indie"
-    ],
-    [
-      "Players",
-      "Single-player"
-    ],
-    [
-      "Platforms",
-      "Windows, macOS"
-    ],
-    [
-      "Languages",
-      "English, Turkish"
-    ],
-    [
-      "Release",
-      "Coming soon"
-    ]
+    ["Developer", "Exodeep Studio"],
+    ["Publisher", "Exodeep Studio"],
+    ["Genres", "Action, Adventure, Indie"],
+    ["Players", "Single-player"],
+    ["Platforms", "Windows, macOS"],
+    ["Languages", "English, Turkish"],
+    ["Release", "Coming soon"]
   ],
   "requirements": {
     "Minimum": [
-      [
-        "OS",
-        "Windows 10 64 bit"
-      ],
-      [
-        "Processor",
-        "Intel Core i3-4160 / AMD FX-6300"
-      ],
-      [
-        "Memory",
-        "4 GB RAM"
-      ],
-      [
-        "Graphics",
-        "NVIDIA GeForce GTX 660 / AMD Radeon HD 7850 (2 GB VRAM)"
-      ],
-      [
-        "DirectX",
-        "Version 11"
-      ],
-      [
-        "Storage",
-        "2 GB available space"
-      ]
+      ["OS", "Windows 10 64 bit"],
+      ["Processor", "Intel Core i3-4160 / AMD FX-6300"],
+      ["Memory", "4 GB RAM"],
+      ["Graphics", "NVIDIA GeForce GTX 660 / AMD Radeon HD 7850 (2 GB VRAM)"],
+      ["DirectX", "Version 11"],
+      ["Storage", "2 GB available space"]
     ],
     "Recommended": [
-      [
-        "OS",
-        "Windows 10/11 64-bit"
-      ],
-      [
-        "Processor",
-        "Intel Core i5-6600 / AMD Ryzen 3 1200"
-      ],
-      [
-        "Memory",
-        "8 GB RAM"
-      ],
-      [
-        "Graphics",
-        "NVIDIA GeForce GTX 1050 / AMD Radeon RX 560 (4 GB VRAM)"
-      ],
-      [
-        "DirectX",
-        "Version 12"
-      ],
-      [
-        "Storage",
-        "2 GB available space"
-      ]
+      ["OS", "Windows 10/11 64-bit"],
+      ["Processor", "Intel Core i5-6600 / AMD Ryzen 3 1200"],
+      ["Memory", "8 GB RAM"],
+      ["Graphics", "NVIDIA GeForce GTX 1050 / AMD Radeon RX 560 (4 GB VRAM)"],
+      ["DirectX", "Version 12"],
+      ["Storage", "2 GB available space"]
     ]
   },
   "screenshots": [

@@ -3,11 +3,7 @@
     "id": "bloody-pineapple",
     "title": "Bloody Pineapple",
     "description": "A late-night pizza shop, a forbidden topping, and a mistake that shouldn't have been made.",
-    "tags": [
-      "Steam",
-      "Action",
-      "Adventure"
-    ],
+    "tags": ["Steam", "Action", "Adventure"],
     "category": "game",
     "platform": "pc",
     "status": "soon",
@@ -19,11 +15,7 @@
     "id": "apimeet",
     "title": "ApiMeet",
     "description": "One platform for API connections: ready-made templates, workflows and automation with schedulers.",
-    "tags": [
-      "Vue.js",
-      "API Integration",
-      "SaaS"
-    ],
+    "tags": ["Vue.js", "API Integration", "SaaS"],
     "category": "website",
     "platform": "web",
     "status": "live",
@@ -35,11 +27,7 @@
     "id": "picsap",
     "title": "Picsap",
     "description": "Edit your photos online. Change the file type, resize, crop and round the corners. No ads, no payments, everything runs in your browser.",
-    "tags": [
-      "JavaScript",
-      "Canvas API",
-      "Web App"
-    ],
+    "tags": ["JavaScript", "Canvas API", "Web App"],
     "category": "website",
     "platform": "web",
     "status": "live",
@@ -50,10 +38,7 @@
     "id": "alt-f4-2d",
     "title": "ALT F4 2D",
     "description": "Looks innocent but tests your patience. It reached 5,000 downloads in 1.5 months. No longer on Google Play.",
-    "tags": [
-      "Unity",
-      "C#"
-    ],
+    "tags": ["Unity", "C#"],
     "category": "game",
     "platform": "android",
     "status": "archived",
@@ -72,11 +57,7 @@
     "id": "cv-builder",
     "title": "CV Builder",
     "description": "Fill in your details, pick a template and download an ATS-friendly CV as PDF or Word, in English or Turkish.",
-    "tags": [
-      "Vue.js",
-      "TypeScript",
-      "PDF & Word export"
-    ],
+    "tags": ["Vue.js", "TypeScript", "PDF & Word export"],
     "category": "website",
     "platform": "web",
     "status": "live",
@@ -87,11 +68,7 @@
     "id": "wordwise",
     "title": "WordWise",
     "description": "Write down words with their meanings and review them any time. A simple vocabulary notebook for language learners.",
-    "tags": [
-      "JavaScript",
-      "HTML/CSS",
-      "Mobile Web"
-    ],
+    "tags": ["JavaScript", "HTML/CSS", "Mobile Web"],
     "category": "website",
     "platform": "web",
     "status": "live",
@@ -102,10 +79,7 @@
     "id": "bunny-hop",
     "title": "Bunny Hop",
     "description": "A sweet little game for a tiring day. It fits into a busy workday, but it is not as easy as it looks.",
-    "tags": [
-      "Unity",
-      "C#"
-    ],
+    "tags": ["Unity", "C#"],
     "category": "game",
     "platform": "pc",
     "status": "live",
@@ -116,30 +90,19 @@
     "id": "mulayim-firarda",
     "title": "Mülayim Firarda",
     "description": "Mülayim escapes from prison and faces a long, dangerous road. My first game. No longer on Google Play.",
-    "tags": [
-      "Unity",
-      "C#"
-    ],
+    "tags": ["Unity", "C#"],
     "category": "game",
     "platform": "android",
     "status": "archived",
     "image": "/images/mulayim-firarda.webp",
     "story": "first-games",
-    "gallery": [
-      "/images/mulayim-firarda/1.webp",
-      "/images/mulayim-firarda/2.webp",
-      "/images/mulayim-firarda/3.webp"
-    ]
+    "gallery": ["/images/mulayim-firarda/1.webp", "/images/mulayim-firarda/2.webp", "/images/mulayim-firarda/3.webp"]
   },
   {
     "id": "bostanci-kurban",
     "title": "Bostancı Kurban",
     "description": "A website for a family kurban service with 57 years of experience: services, process, prices and contact. A freelance client project.",
-    "tags": [
-      "HTML/CSS",
-      "JavaScript",
-      "Freelance"
-    ],
+    "tags": ["HTML/CSS", "JavaScript", "Freelance"],
     "category": "website",
     "platform": "web",
     "status": "live",
@@ -150,11 +113,7 @@
     "id": "ktu-lm",
     "title": "KTÜ Student Information System",
     "description": "A modern student portal for a university: courses, schedules, grades, scholarships and more. A team project from my school lessons.",
-    "tags": [
-      "Vue.js",
-      "Vuetify",
-      "Team project"
-    ],
+    "tags": ["Vue.js", "Vuetify", "Team project"],
     "category": "website",
     "platform": "web",
     "status": "live",
@@ -165,11 +124,7 @@
     "id": "course-dashboard",
     "title": "Course Dashboard",
     "description": "A course dashboard with a weekly roadmap, learning goals and tasks, plus progress tracking, search and filters. A university team project.",
-    "tags": [
-      "Vue.js",
-      "TypeScript",
-      "Team project"
-    ],
+    "tags": ["Vue.js", "TypeScript", "Team project"],
     "category": "website",
     "platform": "web",
     "status": "live",
@@ -180,12 +135,7 @@
     "id": "skill-map",
     "title": "Skill Map",
     "description": "Compares student skills with industry and job requirements on a PostgreSQL database: skill-gap reports, role-based logins and SQL filtering. A university team project that runs locally, so the code is on GitHub.",
-    "tags": [
-      "Vue.js",
-      "Node.js",
-      "PostgreSQL",
-      "Team project"
-    ],
+    "tags": ["Vue.js", "Node.js", "PostgreSQL", "Team project"],
     "category": "website",
     "platform": "web",
     "status": "live",
@@ -196,11 +146,7 @@
     "id": "todo-list",
     "title": "To Do List",
     "description": "My first website. A simple, clean to-do list to organize your tasks.",
-    "tags": [
-      "JavaScript",
-      "HTML/CSS",
-      "Utility"
-    ],
+    "tags": ["JavaScript", "HTML/CSS", "Utility"],
     "category": "website",
     "platform": "web",
     "status": "live",

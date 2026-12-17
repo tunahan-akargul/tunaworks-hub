@@ -11,13 +11,7 @@
   "lang.switch": "İngilizceye geç",
   "home.line1": "Oyunlar ve web uygulamaları,",
   "home.line2": "Tunahan'ın elinden.",
-  "home.phrases": [
-    "Merhaba",
-    "Projelerime göz atabilirsin",
-    "ALT F4 2D",
-    "ApiMeet",
-    "Picsap"
-  ],
+  "home.phrases": ["Merhaba", "Projelerime göz atabilirsin", "ALT F4 2D", "ApiMeet", "Picsap"],
   "home.browseGames": "Oyunlara göz at",
   "home.browseWebsites": "Web sitelerine göz at",
   "col.game.eyebrow": "Oyunlar",
@@ -38,7 +32,6 @@
   "slider.choose": "Bir proje seç",
   "slider.show": "{name} göster",
   "slider.open": "{name} aç",
-  "slider.archived": "Arşivde · artık mevcut değil",
   "footer.email": "E-posta",
   "marquee.aria": "Beceriler ve araçlar",
   "marquee.skills": [

@@ -11,7 +11,13 @@ defineProps<{ src: string; alt: string; eager?: boolean }>()
 </template>
 
 <style scoped>
-.fit { position: absolute; inset: 0; display: block; overflow: hidden; background: #07080a; }
+.fit {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: #07080a;
+}
 .fit::before {
   content: '';
   position: absolute;
@@ -19,5 +25,11 @@ defineProps<{ src: string; alt: string; eager?: boolean }>()
   background: var(--src) center / cover;
   filter: blur(26px) brightness(0.5) saturate(1.2);
 }
-.fit img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fit img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 </style>

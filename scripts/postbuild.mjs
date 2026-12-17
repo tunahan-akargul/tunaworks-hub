@@ -3,7 +3,7 @@
 // description, canonical and hreflang links; 404.html is the app shell with noindex; and the
 // sitemap is generated from the same data. Each page also ships a plain-HTML copy of its content
 // inside #app for crawlers and no-JS visitors (visually hidden; Vue replaces it on mount).
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const dist = new URL('../dist/', import.meta.url).pathname
@@ -53,8 +53,8 @@ function fallback(key, lang) {
     const items = projects
       .filter((p) => !category[key] || p.category === category[key])
       .map((p) => {
-        const description = lang === 'tr' ? projectsTr[p.id]?.description ?? p.description : p.description
-        const name = lang === 'tr' ? projectsTr[p.id]?.title ?? p.title : p.title
+        const description = lang === 'tr' ? (projectsTr[p.id]?.description ?? p.description) : p.description
+        const name = lang === 'tr' ? (projectsTr[p.id]?.title ?? p.title) : p.title
         const href = p.url && p.url.startsWith('/') && Object.keys(seo.en).includes(p.url) ? pathFor(p.url, lang) : p.url
         return `<li>${href ? `<a href="${esc(href)}">${esc(name)}</a>` : esc(name)}: ${esc(description)}</li>`
       })
@@ -71,7 +71,9 @@ function page(key, lang) {
     LANGS.map((l) => `    <link rel="alternate" hreflang="${l}" href="${urlFor(key, l)}" />\n`).join('') +
     `    <link rel="alternate" hreflang="x-default" href="${urlFor(key, 'en')}" />\n` +
     `    <meta property="og:locale" content="${LOCALE[lang]}" />\n` +
-    LANGS.filter((l) => l !== lang).map((l) => `    <meta property="og:locale:alternate" content="${LOCALE[l]}" />\n`).join('')
+    LANGS.filter((l) => l !== lang)
+      .map((l) => `    <meta property="og:locale:alternate" content="${LOCALE[l]}" />\n`)
+      .join('')
   return shell
     .replace('<html lang="en">', `<html lang="${lang}">`)
     .replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`)

@@ -11,13 +11,7 @@
   "lang.switch": "Switch to Turkish",
   "home.line1": "Games and web apps,",
   "home.line2": "built by Tunahan.",
-  "home.phrases": [
-    "Hi there",
-    "You can look at my projects",
-    "ALT F4 2D",
-    "ApiMeet",
-    "Picsap"
-  ],
+  "home.phrases": ["Hi there", "You can look at my projects", "ALT F4 2D", "ApiMeet", "Picsap"],
   "home.browseGames": "Browse games",
   "home.browseWebsites": "Browse websites",
   "col.game.eyebrow": "Games",
@@ -38,7 +32,6 @@
   "slider.choose": "Choose a project",
   "slider.show": "Show {name}",
   "slider.open": "Open {name}",
-  "slider.archived": "Archived · no longer available",
   "footer.email": "Email",
   "marquee.aria": "Skills and tools",
   "marquee.skills": [

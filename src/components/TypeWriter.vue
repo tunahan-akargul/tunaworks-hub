@@ -38,7 +38,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <p class="tw" aria-label="Hi there. You can look at my projects.">
+  <p class="tw">
+    <span class="sr">{{ phrases[0] }}. {{ phrases[1] }}.</span>
     <span class="prompt" aria-hidden="true">&gt;</span>
     <span class="text" aria-hidden="true">{{ text }}</span><span class="caret" aria-hidden="true" />
   </p>
@@ -46,6 +47,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .tw {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -61,8 +63,21 @@ onBeforeUnmount(() => {
   font-size: 15px;
   color: var(--muted);
 }
-.prompt { color: var(--accent); }
-.text { color: var(--text); white-space: pre; }
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.prompt {
+  color: var(--accent);
+}
+.text {
+  color: var(--text);
+  white-space: pre;
+}
 .caret {
   width: 8px;
   height: 17px;
@@ -70,5 +85,9 @@ onBeforeUnmount(() => {
   background: var(--accent);
   animation: blink 1.05s steps(1) infinite;
 }
-@keyframes blink { 50% { opacity: 0; } }
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
 </style>

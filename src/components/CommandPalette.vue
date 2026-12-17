@@ -20,7 +20,11 @@ interface Item {
 
 const go = (url: string) => () => window.open(url, '_blank', 'noopener')
 const switchLang = () => {
-  try { localStorage.setItem('lang', other.value) } catch { /* storage unavailable */ }
+  try {
+    localStorage.setItem('lang', other.value)
+  } catch {
+    /* storage unavailable */
+  }
   router.push(otherPath.value)
 }
 
@@ -37,13 +41,37 @@ const items = computed<Item[]>(() => [
       hint: platformLabel[p.platform],
       run: () => openProject(p, router, path),
     })),
-  { id: 'portfolio', group: 'links', label: t('palette.openPortfolio'), hint: 'tunahanakargul.site', run: go('https://www.tunahanakargul.site') },
-  { id: 'email', group: 'links', label: t('palette.sendEmail'), hint: 'tuna.akargul@gmail.com', run: () => (location.href = 'mailto:tuna.akargul@gmail.com') },
+  {
+    id: 'portfolio',
+    group: 'links',
+    label: t('palette.openPortfolio'),
+    hint: 'tunahanakargul.site',
+    run: go('https://www.tunahanakargul.site'),
+  },
+  {
+    id: 'email',
+    group: 'links',
+    label: t('palette.sendEmail'),
+    hint: 'tuna.akargul@gmail.com',
+    run: () => (location.href = 'mailto:tuna.akargul@gmail.com'),
+  },
   { id: 'github', group: 'links', label: 'GitHub', hint: 'tunahan-akargul', run: go('https://github.com/tunahan-akargul') },
   { id: 'linkedin', group: 'links', label: 'LinkedIn', hint: 'tunahan-akargul', run: go('https://www.linkedin.com/in/tunahan-akargul/') },
   { id: 'lang', group: 'actions', label: t('palette.switchLang'), hint: t('palette.langHint'), run: switchLang },
-  { id: 'copy-email', group: 'actions', label: t('palette.copyEmail'), hint: 'tuna.akargul@gmail.com', run: () => navigator.clipboard?.writeText('tuna.akargul@gmail.com').catch(() => {}) },
-  { id: 'copy', group: 'actions', label: t('palette.copyLink'), hint: 'tunaworks.site', run: () => navigator.clipboard?.writeText('https://tunaworks.site').catch(() => {}) },
+  {
+    id: 'copy-email',
+    group: 'actions',
+    label: t('palette.copyEmail'),
+    hint: 'tuna.akargul@gmail.com',
+    run: () => navigator.clipboard?.writeText('tuna.akargul@gmail.com').catch(() => {}),
+  },
+  {
+    id: 'copy',
+    group: 'actions',
+    label: t('palette.copyLink'),
+    hint: 'tunaworks.site',
+    run: () => navigator.clipboard?.writeText('https://tunaworks.site').catch(() => {}),
+  },
 ])
 
 const query = ref('')
@@ -108,10 +136,28 @@ onBeforeUnmount(() => {
   <div class="overlay" @mousedown.self="emit('close')">
     <div class="panel" role="dialog" aria-modal="true" :aria-label="t('palette.aria')">
       <div class="top">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
         </svg>
-        <input ref="input" v-model="query" type="text" :placeholder="t('palette.placeholder')" autocomplete="off" spellcheck="false" :aria-label="t('palette.aria')" />
+        <input
+          ref="input"
+          v-model="query"
+          type="text"
+          :placeholder="t('palette.placeholder')"
+          autocomplete="off"
+          spellcheck="false"
+          :aria-label="t('palette.aria')"
+        />
       </div>
 
       <div ref="list" class="list">
@@ -134,7 +180,6 @@ onBeforeUnmount(() => {
         </template>
         <p v-else class="none">{{ t('palette.none', { q: query }) }}</p>
       </div>
-
     </div>
   </div>
 </template>
@@ -163,12 +208,41 @@ onBeforeUnmount(() => {
   overflow: hidden;
   animation: pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.top { display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 56px; border-bottom: 1px solid var(--border); color: var(--muted); }
-.top input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; }
-.top input::placeholder { color: var(--muted); }
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 56px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+.top input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.top input::placeholder {
+  color: var(--muted);
+}
 
-.list { max-height: min(52vh, 380px); overflow-y: auto; padding: 8px; }
-.group-name { padding: 10px 10px 6px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.list {
+  max-height: min(52vh, 380px);
+  overflow-y: auto;
+  padding: 8px;
+}
+.group-name {
+  padding: 10px 10px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
 .row {
   display: flex;
   align-items: center;
@@ -181,12 +255,36 @@ onBeforeUnmount(() => {
   text-align: left;
   cursor: pointer;
 }
-.row.active { background: var(--surface-2); }
-.label { font-size: 14px; font-weight: 500; }
-.hint { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.none { margin: 0; padding: 32px 0; text-align: center; color: var(--muted); font-size: 14px; }
+.row.active {
+  background: var(--surface-2);
+}
+.label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.hint {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.none {
+  margin: 0;
+  padding: 32px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
 
-
-@keyframes fade { from { opacity: 0; } }
-@keyframes pop { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
 </style>

@@ -8,7 +8,11 @@ import { paletteOpen, storyId } from './ui'
 
 const { t, path, other, otherPath, lang } = useI18n()
 const rememberLang = () => {
-  try { localStorage.setItem('lang', other.value) } catch { /* storage unavailable */ }
+  try {
+    localStorage.setItem('lang', other.value)
+  } catch {
+    /* storage unavailable */
+  }
 }
 
 function onKey(e: KeyboardEvent) {
@@ -38,10 +42,28 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           <RouterLink :to="path('/websites')">{{ t('nav.websites') }}</RouterLink>
         </div>
         <div class="actions">
-          <RouterLink class="lang" :to="otherPath" :title="t('lang.otherName')" :aria-label="t('lang.switch')" hreflang="tr" @click="rememberLang">{{ t('lang.other') }}</RouterLink>
+          <RouterLink
+            class="lang"
+            :to="otherPath"
+            :title="t('lang.otherName')"
+            :aria-label="`${t('lang.other')} · ${t('lang.switch')}`"
+            :hreflang="other"
+            @click="rememberLang"
+            >{{ t('lang.other') }}</RouterLink
+          >
           <button type="button" class="icon-btn" :aria-label="t('nav.search')" @click="paletteOpen = true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
             </svg>
           </button>
           <a class="btn" href="https://www.tunahanakargul.site" target="_blank" rel="noopener">{{ t('nav.portfolio') }}</a>
@@ -49,7 +71,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </nav>
     </header>
 
-    <RouterView :key="lang" />
+    <main id="main"><RouterView :key="lang" /></main>
 
     <footer class="footer">
       <span>© {{ new Date().getFullYear() }} Tunahan Akargül</span>
@@ -65,11 +87,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </template>
 
 <style scoped>
-.shell { position: relative; min-height: 100vh; overflow-x: clip; }
+.shell {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
 
 /* two very dark tinted lights that follow the whole page: emerald from the top-left corner, blue to the
    bottom-right corner (they scroll with the content), plus a faint teal bridge; transform-only drift */
-.ambient { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
 .ambient i {
   position: absolute;
   width: 70vmax;
@@ -78,15 +110,52 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   filter: blur(90px);
   will-change: transform;
 }
-.ambient i:nth-child(1) { top: -30vmax; left: -22vmax; background: rgba(16, 185, 129, 0.075); animation: drift-a 38s ease-in-out infinite alternate; }
-.ambient i:nth-child(2) { bottom: -30vmax; right: -22vmax; background: rgba(30, 90, 200, 0.07); animation: drift-b 46s ease-in-out infinite alternate; }
-.ambient i:nth-child(3) { top: 50%; left: 50%; margin: -22vmax 0 0 -22vmax; width: 44vmax; height: 44vmax; background: rgba(13, 148, 136, 0.035); animation: drift-c 54s ease-in-out infinite alternate; }
-@keyframes drift-a { to { transform: translate(10vw, 8vh) scale(1.12); } }
-@keyframes drift-b { to { transform: translate(-10vw, -8vh) scale(1.15); } }
-@keyframes drift-c { to { transform: translate(-8vw, 6vh) scale(0.9); } }
+.ambient i:nth-child(1) {
+  top: -30vmax;
+  left: -22vmax;
+  background: rgba(16, 185, 129, 0.075);
+  animation: drift-a 38s ease-in-out infinite alternate;
+}
+.ambient i:nth-child(2) {
+  bottom: -30vmax;
+  right: -22vmax;
+  background: rgba(30, 90, 200, 0.07);
+  animation: drift-b 46s ease-in-out infinite alternate;
+}
+.ambient i:nth-child(3) {
+  top: 50%;
+  left: 50%;
+  margin: -22vmax 0 0 -22vmax;
+  width: 44vmax;
+  height: 44vmax;
+  background: rgba(13, 148, 136, 0.035);
+  animation: drift-c 54s ease-in-out infinite alternate;
+}
+@keyframes drift-a {
+  to {
+    transform: translate(10vw, 8vh) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(-10vw, -8vh) scale(1.15);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate(-8vw, 6vh) scale(0.9);
+  }
+}
 
 /* nav */
-.nav-wrap { position: fixed; inset: 16px 16px auto; z-index: 20; display: flex; justify-content: center; pointer-events: none; }
+.nav-wrap {
+  position: fixed;
+  inset: 16px 16px auto;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
 .nav {
   pointer-events: auto;
   position: relative;
@@ -108,24 +177,70 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   inset: -1px;
   padding: 1px;
   border-radius: 14px;
-  background: conic-gradient(from var(--swirl), transparent 0 68%, color-mix(in srgb, var(--accent) 70%, transparent) 86%, var(--text) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  background: conic-gradient(
+    from var(--swirl),
+    transparent 0 68%,
+    color-mix(in srgb, var(--accent) 70%, transparent) 86%,
+    var(--text) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s ease;
   animation: swirl 5s linear infinite;
 }
-.nav:hover::before { opacity: 1; }
-@keyframes swirl { to { --swirl: 360deg; } }
-.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -0.02em; font-size: 15px; }
-.brand img { border-radius: 6px; }
-.links { display: flex; gap: 2px; }
-.links a { padding: 6px 12px; border-radius: 8px; font-size: 14px; color: var(--muted); transition: color 0.15s, background 0.15s; }
-.links a:hover { color: var(--text); background: var(--surface-2); }
-.links a.router-link-exact-active { color: var(--text); background: var(--surface-2); }
-.actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.nav:hover::before {
+  opacity: 1;
+}
+@keyframes swirl {
+  to {
+    --swirl: 360deg;
+  }
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 15px;
+}
+.brand img {
+  border-radius: 6px;
+}
+.links {
+  display: flex;
+  gap: 2px;
+}
+.links a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+.links a:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.links a.router-link-exact-active {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
 .lang {
   display: grid;
   place-items: center;
@@ -136,9 +251,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--muted);
-  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
 }
-.lang:hover { color: var(--text); background: var(--surface-2); border-color: var(--border-strong); }
+.lang:hover {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
 .icon-btn {
   display: grid;
   place-items: center;
@@ -149,20 +271,29 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
 }
-.icon-btn:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+.icon-btn:hover {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border);
+}
 .btn {
   padding: 6px 14px;
   border-radius: 8px;
-  background: var(--light-btn);
-  color: var(--on-light);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
   font-size: 14px;
   font-weight: 500;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
   transition: opacity 0.15s;
 }
-.btn:hover { opacity: 0.85; }
+.btn:hover {
+  opacity: 0.85;
+}
 
 /* footer */
 .footer {
@@ -179,12 +310,24 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   font-size: 12px;
   color: var(--muted);
 }
-.footer a:hover { color: var(--text); }
+.footer a:hover {
+  color: var(--text);
+}
 
 @media (max-width: 760px) {
-  .nav { grid-template-columns: auto 1fr auto; padding-left: 12px; }
-  .brand span, .btn { display: none; }
-  .links { justify-content: center; }
-  .links a { padding: 6px 9px; }
+  .nav {
+    grid-template-columns: auto 1fr auto;
+    padding-left: 12px;
+  }
+  .brand span,
+  .btn {
+    display: none;
+  }
+  .links {
+    justify-content: center;
+  }
+  .links a {
+    padding: 6px 9px;
+  }
 }
 </style>

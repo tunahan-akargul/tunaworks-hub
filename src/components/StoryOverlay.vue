@@ -32,7 +32,9 @@ onBeforeUnmount(() => {
   <div v-if="story" class="overlay" @mousedown.self="close">
     <article class="panel" role="dialog" aria-modal="true" :aria-label="story.title">
       <button type="button" class="x" :aria-label="t('story.close')" @click="close">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
       </button>
 
       <p class="eyebrow">{{ story.subtitle }}</p>
@@ -88,11 +90,29 @@ onBeforeUnmount(() => {
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
 }
-.x:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
-.eyebrow { margin: 0 0 10px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
-h2 { margin: 0 0 24px; font-size: clamp(24px, 4vw, 32px); font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; }
+.x:hover {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+h2 {
+  margin: 0 0 24px;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
 .gallery {
   display: flex;
   gap: 10px;
@@ -102,10 +122,34 @@ h2 { margin: 0 0 24px; font-size: clamp(24px, 4vw, 32px); font-weight: 600; line
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
 }
-.gallery img { flex: none; height: 150px; width: auto; border: 1px solid var(--border); border-radius: 8px; scroll-snap-align: start; }
-.para { margin: 0 0 16px; color: var(--muted); font-size: 16px; line-height: 1.7; }
-.para:last-child { margin: 0; color: var(--text); }
+.gallery img {
+  flex: none;
+  height: 150px;
+  width: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  scroll-snap-align: start;
+}
+.para {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.para:last-child {
+  margin: 0;
+  color: var(--text);
+}
 
-@keyframes fade { from { opacity: 0; } }
-@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
 </style>

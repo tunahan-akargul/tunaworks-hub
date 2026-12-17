@@ -15,12 +15,15 @@ const pages: { key: string; component: RouteRecordRaw['component']; props?: Reco
 
 // every page exists once per language: /games and /tr/games
 const routes: RouteRecordRaw[] = LANGS.flatMap((lang) =>
-  pages.map(({ key, component, props }) => ({
-    path: pathFor(key, lang) === '/tr/' ? '/tr' : pathFor(key, lang),
-    component,
-    props,
-    meta: { lang, key, known: true, ...seoFor(lang)[key] },
-  }) as RouteRecordRaw),
+  pages.map(
+    ({ key, component, props }) =>
+      ({
+        path: pathFor(key, lang) === '/tr/' ? '/tr' : pathFor(key, lang),
+        component,
+        props,
+        meta: { lang, key, known: true, ...seoFor(lang)[key] },
+      }) as RouteRecordRaw,
+  ),
 )
 routes.push({
   path: '/:pathMatch(.*)*',
@@ -35,7 +38,11 @@ export const router = createRouter({
 })
 
 const remembered = () => {
-  try { return localStorage.getItem('lang') } catch { return null }
+  try {
+    return localStorage.getItem('lang')
+  } catch {
+    return null
+  }
 }
 
 // Follow the browser: a first visit to the English home goes to Turkish for Turkish browsers,
@@ -51,7 +58,10 @@ router.afterEach((to) => {
   const lang = langOf(to.path)
   document.documentElement.lang = lang
   const m = to.meta as { title?: string; description?: string; known?: boolean }
-  const fallback = lang === 'tr' ? { title: 'Sayfa bulunamadı | Tunaworks', description: 'Bu sayfa mevcut değil.' } : { title: 'Page not found | Tunaworks', description: 'This page does not exist.' }
+  const fallback =
+    lang === 'tr'
+      ? { title: 'Sayfa bulunamadı | Tunaworks', description: 'Bu sayfa mevcut değil.' }
+      : { title: 'Page not found | Tunaworks', description: 'This page does not exist.' }
   document.title = m.title ?? fallback.title
   document.querySelector('meta[name="description"]')?.setAttribute('content', m.description ?? fallback.description)
   const key = keyOf(to.path)

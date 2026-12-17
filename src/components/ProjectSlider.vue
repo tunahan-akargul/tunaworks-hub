@@ -16,6 +16,17 @@ const desc = ref('')
 const descIn = ref(false)
 
 const current = computed(() => props.projects[active.value])
+
+// only the slide on screen and the next one are fetched; the rest load as the show reaches them
+const loaded = ref(new Set<number>([0, 1]))
+watch(
+  active,
+  (i) => {
+    loaded.value.add(i)
+    loaded.value.add((i + 1) % props.projects.length)
+  },
+  { immediate: true },
+)
 const internal = computed(() => isInternal(current.value.url))
 const sameSite = computed(() => isSameSite(current.value.url))
 
@@ -59,7 +70,7 @@ onBeforeUnmount(() => run++)
 <template>
   <section class="slider" :aria-label="t('slider.aria')">
     <div class="copy" aria-hidden="true">
-      <h3>{{ title }}<span class="caret" /></h3>
+      <h2>{{ title }}<span class="caret" /></h2>
       <p :class="{ in: descIn }">{{ desc }}</p>
     </div>
     <span class="sr">{{ current.title }}. {{ current.description }}</span>
@@ -81,10 +92,21 @@ onBeforeUnmount(() => run++)
     >
       <div class="viewport">
         <div v-for="(p, i) in projects" :key="p.id" class="slide" :class="{ on: i === active }">
-          <FitImage :src="p.image" :alt="i === active ? `${p.title} ${t('card.shot')}` : ''" :eager="i < 2" />
+          <FitImage v-if="loaded.has(i)" :src="p.image" :alt="i === active ? `${p.title} ${t('card.shot')}` : ''" eager />
         </div>
         <span v-if="current.url" class="go" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5" /></svg>
+          <svg
+            viewBox="0 0 16 16"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 11l6-6M6 5h5v5" />
+          </svg>
         </span>
       </div>
     </component>
@@ -114,7 +136,13 @@ onBeforeUnmount(() => run++)
 </template>
 
 <style scoped>
-.slider { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.slider {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
 
 .stage {
   display: block;
@@ -123,9 +151,13 @@ onBeforeUnmount(() => run++)
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  transition: border-color 0.5s, box-shadow 0.5s;
+  transition:
+    border-color 0.5s,
+    box-shadow 0.5s;
 }
-.stage.link { cursor: pointer; }
+.stage.link {
+  cursor: pointer;
+}
 .stage.glow {
   border-color: color-mix(in srgb, var(--glow) 45%, transparent);
   box-shadow: 0 0 60px -14px color-mix(in srgb, var(--glow) 50%, transparent);
@@ -147,16 +179,28 @@ onBeforeUnmount(() => run++)
   inset: 0;
   opacity: 0;
   transform: scale(1);
-  transition: opacity 0.9s ease, transform 0s linear 0.9s;
+  transition:
+    opacity 0.9s ease,
+    transform 0s linear 0.9s;
 }
 .slide.on {
   opacity: 1;
   transform: scale(1.03);
-  transition: opacity 0.9s ease, transform 8s linear;
+  transition:
+    opacity 0.9s ease,
+    transform 8s linear;
 }
 
-.copy { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 680px; margin-bottom: 6px; text-align: center; }
-h3 {
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 680px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+h2 {
   margin: 0 0 14px;
   min-height: 1.2em;
   font-family: 'Unbounded Variable', var(--font-sans);
@@ -166,8 +210,20 @@ h3 {
   letter-spacing: -0.02em;
   color: var(--accent);
 }
-.caret { display: inline-block; width: 0.45em; height: 0.9em; margin-left: 4px; vertical-align: -0.08em; background: var(--accent); animation: blink 1.05s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+.caret {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
 p {
   margin: 0;
   min-height: 3.2em;
@@ -177,10 +233,24 @@ p {
   opacity: 0;
   filter: blur(6px);
   transform: translateY(8px);
-  transition: opacity 0.6s ease, filter 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    opacity 0.6s ease,
+    filter 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-p.in { opacity: 1; filter: none; transform: none; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+p.in {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 .go {
   position: absolute;
@@ -196,11 +266,20 @@ p.in { opacity: 1; filter: none; transform: none; }
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fff;
-  transition: transform 0.2s, background 0.2s;
+  transition:
+    transform 0.2s,
+    background 0.2s;
 }
-.stage.link:hover .go { transform: translate(2px, -2px); background: rgba(10, 11, 14, 0.8); }
+.stage.link:hover .go {
+  transform: translate(2px, -2px);
+  background: rgba(10, 11, 14, 0.8);
+}
 
-.dots { display: flex; align-items: center; gap: 8px; }
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .dot {
   position: relative;
   width: 8px;
@@ -211,10 +290,16 @@ p.in { opacity: 1; filter: none; transform: none; }
   background: var(--border-strong);
   cursor: pointer;
   overflow: hidden;
-  transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.2s;
+  transition:
+    width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.2s;
 }
-.dot:hover { background: var(--muted); }
-.dot.on { width: 30px; }
+.dot:hover {
+  background: var(--muted);
+}
+.dot.on {
+  width: 30px;
+}
 .fill {
   position: absolute;
   inset: 0;
@@ -222,10 +307,21 @@ p.in { opacity: 1; filter: none; transform: none; }
   transform-origin: left;
   animation: fill linear forwards;
 }
-@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
 
 @media (max-width: 720px) {
-  .viewport { aspect-ratio: 4 / 3; }
-  p { min-height: 5em; }
+  .viewport {
+    aspect-ratio: 4 / 3;
+  }
+  p {
+    min-height: 5em;
+  }
 }
 </style>

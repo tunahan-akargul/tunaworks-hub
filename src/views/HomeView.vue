@@ -30,7 +30,10 @@ const sites = computed(() => projects.value.filter((p) => p.category === 'websit
         <img class="avatar enter" src="/images/profile.webp" alt="Tunahan Akargül" width="56" height="56" />
         <h1>
           <span v-for="l in words" :key="l.line" class="line">
-            <template v-for="x in l.words" :key="x.i"><span class="w" :style="{ '--i': x.i }">{{ x.w }}</span>{{ ' ' }}</template>
+            <template v-for="x in l.words" :key="x.i"
+              ><span class="w" :style="{ '--i': x.i }">{{ x.w }}</span
+              >{{ ' ' }}</template
+            >
           </span>
         </h1>
         <div class="enter" style="--d: 650ms"><TypeWriter :phrases="phrases" /></div>
@@ -40,8 +43,12 @@ const sites = computed(() => projects.value.filter((p) => p.category === 'websit
     <section class="showcase enter" style="--d: 800ms">
       <ProjectSlider :projects="projects" />
       <div class="browse">
-        <RouterLink class="ghost" :to="path('/games')">{{ t('home.browseGames') }} <span>{{ games }}</span></RouterLink>
-        <RouterLink class="ghost" :to="path('/websites')">{{ t('home.browseWebsites') }} <span>{{ sites }}</span></RouterLink>
+        <RouterLink class="ghost" :to="path('/games')"
+          >{{ t('home.browseGames') }} <span>{{ games }}</span></RouterLink
+        >
+        <RouterLink class="ghost" :to="path('/websites')"
+          >{{ t('home.browseWebsites') }} <span>{{ sites }}</span></RouterLink
+        >
       </div>
     </section>
 
@@ -50,19 +57,66 @@ const sites = computed(() => projects.value.filter((p) => p.category === 'websit
 </template>
 
 <style scoped>
-.enter { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards; }
+.enter {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
+}
 
-.hero { position: relative; padding: 150px 24px 96px; text-align: center; }
-.hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-strong); }
-h1 { margin: 0; font-size: clamp(31px, 7vw, 64px); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; }
-.line { display: block; }
-.w { display: inline-block; animation: word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(150ms + var(--i) * 80ms) backwards; }
-@keyframes word { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } }
+.hero {
+  position: relative;
+  padding: 150px 24px 96px;
+  text-align: center;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(31px, 7vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.line {
+  display: block;
+}
+.w {
+  display: inline-block;
+  animation: word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(150ms + var(--i) * 80ms) backwards;
+}
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+  }
+}
 
-
-.showcase { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 24px 88px; }
-.browse { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 56px; }
+.showcase {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px 88px;
+}
+.browse {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 56px;
+}
 .ghost {
   display: inline-flex;
   align-items: center;
@@ -72,12 +126,23 @@ h1 { margin: 0; font-size: clamp(31px, 7vw, 64px); font-weight: 600; line-height
   border-radius: 10px;
   font-size: 14px;
   font-weight: 500;
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
-.ghost:hover { background: var(--surface-2); border-color: var(--border-strong); }
-.ghost span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.ghost span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
 
 @media (max-width: 720px) {
-  .hero { padding-top: 130px; }
+  .hero {
+    padding-top: 130px;
+  }
 }
 </style>

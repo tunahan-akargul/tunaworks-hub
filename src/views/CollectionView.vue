@@ -67,18 +67,36 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 <template>
   <div class="page">
-    <header class="intro">
+    <div class="intro">
       <p class="eyebrow enter">{{ t(`col.${category}.eyebrow`) }}</p>
       <h1 class="enter" style="--d: 60ms">{{ t(`col.${category}.title`) }}</h1>
       <p class="sub enter" style="--d: 120ms">{{ t(`col.${category}.sub`) }}</p>
-    </header>
+    </div>
 
-    <main class="wrap">
+    <div class="wrap">
       <label class="search enter" style="--d: 180ms">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
         </svg>
-        <input ref="input" v-model="query" type="text" :placeholder="t(`col.${category}.search`)" autocomplete="off" spellcheck="false" :aria-label="t(`col.${category}.search`)" />
+        <input
+          ref="input"
+          v-model="query"
+          type="text"
+          :placeholder="t(`col.${category}.search`)"
+          autocomplete="off"
+          spellcheck="false"
+          :aria-label="t(`col.${category}.search`)"
+        />
       </label>
 
       <TransitionGroup v-if="live.length" name="list" tag="div" class="grid" :class="{ wide: category === 'website' }">
@@ -93,21 +111,51 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </template>
 
       <p v-if="!matches.length" class="empty">{{ t('col.none', { q: query }) }}</p>
-    </main>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.page { position: relative; }
-.enter { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards; }
+.page {
+  position: relative;
+}
+.enter {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
+}
 
+.intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 150px 24px 44px;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 56px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.sub {
+  margin: 16px 0 0;
+  max-width: 520px;
+  color: var(--muted);
+}
 
-.intro { position: relative; display: flex; flex-direction: column; align-items: center; padding: 150px 24px 44px; text-align: center; }
-.eyebrow { margin: 0 0 14px; font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
-h1 { margin: 0; font-size: clamp(34px, 6vw, 56px); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; }
-.sub { margin: 16px 0 0; max-width: 520px; color: var(--muted); }
-
-.wrap { position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; }
+.wrap {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
 
 .search {
   display: flex;
@@ -123,25 +171,77 @@ h1 { margin: 0; font-size: clamp(34px, 6vw, 56px); font-weight: 600; line-height
   color: var(--muted);
   transition: border-color 0.15s;
 }
-.search:focus-within { border-color: var(--border-strong); color: var(--text); }
-.search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; }
-.search input::placeholder { color: var(--muted); }
+.search:focus-within {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.search input::placeholder {
+  color: var(--muted);
+}
 
-.grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.grid.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.group { margin: 56px 0 18px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--muted); }
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.grid.wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.group {
+  margin: 56px 0 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
 
-.list-move, .list-enter-active, .list-leave-active { transition: opacity 0.2s, transform 0.2s; }
-.list-enter-from, .list-leave-to { opacity: 0; transform: translateY(6px); }
-.list-leave-active { position: absolute; }
+.list-move,
+.list-enter-active,
+.list-leave-active {
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.list-enter-from,
+.list-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.list-leave-active {
+  position: absolute;
+}
 
-.empty { text-align: center; color: var(--muted); padding: 64px 0; margin: 0; }
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 64px 0;
+  margin: 0;
+}
 
 @media (max-width: 1000px) {
-  .grid.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 720px) {
-  .intro { padding-top: 130px; }
-  .grid, .grid.wide { grid-template-columns: 1fr; }
+  .intro {
+    padding-top: 130px;
+  }
+  .grid,
+  .grid.wide {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

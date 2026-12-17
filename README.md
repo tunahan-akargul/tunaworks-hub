@@ -7,13 +7,13 @@ Built with Vue 3, Vue Router, Vite and TypeScript. Deployed to GitHub Pages by G
 
 ## Pages
 
-| Route | What it is |
-|---|---|
-| `/` | Hero, screenshot slider, skills row |
+| Route               | What it is                                            |
+| ------------------- | ----------------------------------------------------- |
+| `/`                 | Hero, screenshot slider, skills row                   |
 | `/bloody-pineapple` | Dedicated page for the Steam game (not in the navbar) |
-| `/games` | Game cards (live first, archived last) with search |
-| `/websites` | Website cards with search |
-| anything else | 404 page |
+| `/games`            | Game cards (live first, archived last) with search    |
+| `/websites`         | Website cards with search                             |
+| anything else       | 404 page                                              |
 
 Every page also exists in Turkish under `/tr/` (`/tr/`, `/tr/games/`, ...). A Turkish browser landing on `/` for the first time is sent to `/tr/` unless the visitor already picked a language with the nav switch.
 
@@ -23,6 +23,16 @@ Every page also exists in Turkish under `/tr/` (`/tr/`, `/tr/games/`, ...). A Tu
 npm install
 npm run dev
 ```
+
+## Checks
+
+```
+npm run lint          # ESLint (TypeScript + Vue)
+npm run format        # Prettier, writes changes
+npm run format:check  # what CI runs
+```
+
+The deploy workflow runs lint, the format check and the build (which includes the type check) before publishing, so a broken push never goes live.
 
 ## Add a project
 

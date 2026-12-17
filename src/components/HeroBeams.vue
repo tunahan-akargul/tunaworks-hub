@@ -116,8 +116,13 @@ onMounted(() => {
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
 
   const U = (n: string) => gl.getUniformLocation(prog, n)
-  const uRes = U('uRes'), uDpr = U('uDpr'), uTime = U('uTime'), uMouse = U('uMouse')
-  const uDeep = U('uDeep'), uMid = U('uMid'), uHi = U('uHi')
+  const uRes = U('uRes'),
+    uDpr = U('uDpr'),
+    uTime = U('uTime'),
+    uMouse = U('uMouse')
+  const uDeep = U('uDeep'),
+    uMid = U('uMid'),
+    uHi = U('uHi')
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const target = { x: 0.5, y: 0.4 }
