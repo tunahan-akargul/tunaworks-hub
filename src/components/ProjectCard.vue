@@ -27,7 +27,6 @@ const sameTab = computed(() => props.project.url?.includes('.tunaworks.site'))
       <div class="head">
         <h3>{{ project.title }}</h3>
         <span v-if="project.status === 'archived'" class="badge">Archived</span>
-        <kbd v-else-if="selected" class="key head-key" aria-hidden="true">⏎</kbd>
         <svg v-else class="arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 11l6-6M6 5h5v5" />
         </svg>
@@ -97,7 +96,7 @@ h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
 .arrow { margin-left: auto; color: var(--muted); transition: transform 0.2s, color 0.2s; }
 a.card:hover .arrow { color: var(--text); transform: translate(2px, -2px); }
 
-.badge, .head-key { margin-left: auto; font-family: var(--font-mono); font-size: 11px; line-height: 1; }
+.badge { margin-left: auto; font-family: var(--font-mono); font-size: 11px; line-height: 1; }
 .badge { padding: 4px 7px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); }
 
 .desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }

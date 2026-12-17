@@ -141,7 +141,6 @@ onBeforeUnmount(() => {
             >
               <span class="label">{{ it.label }}</span>
               <span class="hint">{{ it.hint }}</span>
-              <kbd v-if="it.index === active" class="key" aria-hidden="true">⏎</kbd>
             </button>
           </div>
         </template>
@@ -197,7 +196,6 @@ onBeforeUnmount(() => {
 .row.active { background: var(--surface-2); }
 .label { font-size: 14px; font-weight: 500; }
 .hint { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.row .key { margin-left: 4px; }
 .none { margin: 0; padding: 32px 0; text-align: center; color: var(--muted); font-size: 14px; }
 
 
