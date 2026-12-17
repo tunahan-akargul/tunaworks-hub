@@ -2,9 +2,11 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { isInternal, isSameSite, type Project } from '../data/projects'
+import { useI18n } from '../i18n'
 import FitImage from './FitImage.vue'
 
 const props = defineProps<{ projects: Project[] }>()
+const { t, path } = useI18n()
 
 const AUTOPLAY_MS = 4500
 const active = ref(0)
@@ -55,7 +57,7 @@ onBeforeUnmount(() => run++)
 </script>
 
 <template>
-  <section class="slider" aria-label="Project showcase">
+  <section class="slider" :aria-label="t('slider.aria')">
     <div class="copy" aria-hidden="true">
       <h3>{{ title }}<span class="caret" /></h3>
       <p :class="{ in: descIn }">{{ desc }}</p>
@@ -67,11 +69,11 @@ onBeforeUnmount(() => run++)
       class="stage"
       :class="{ glow: !!current.glow, link: !!current.url }"
       :style="current.glow ? { '--glow': current.glow } : undefined"
-      :to="internal ? current.url : undefined"
+      :to="internal ? path(current.url!) : undefined"
       :href="current.url && !internal ? current.url : undefined"
       :target="current.url && !sameSite ? '_blank' : undefined"
       :rel="current.url && !sameSite ? 'noopener' : undefined"
-      :aria-label="current.url ? `Open ${current.title}` : undefined"
+      :aria-label="current.url ? t('slider.open', { name: current.title }) : undefined"
       @mouseenter="paused = true"
       @mouseleave="paused = false"
       @focusin="paused = true"
@@ -79,7 +81,7 @@ onBeforeUnmount(() => run++)
     >
       <div class="viewport">
         <div v-for="(p, i) in projects" :key="p.id" class="slide" :class="{ on: i === active }">
-          <FitImage :src="p.image" :alt="i === active ? `${p.title} screenshot` : ''" :eager="i < 2" />
+          <FitImage :src="p.image" :alt="i === active ? `${p.title} ${t('card.shot')}` : ''" :eager="i < 2" />
         </div>
         <span v-if="current.url" class="go" aria-hidden="true">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5" /></svg>
@@ -87,7 +89,7 @@ onBeforeUnmount(() => run++)
       </div>
     </component>
 
-    <div class="dots" role="tablist" aria-label="Choose a project">
+    <div class="dots" role="tablist" :aria-label="t('slider.choose')">
       <button
         v-for="(p, i) in projects"
         :key="p.id"
@@ -96,7 +98,7 @@ onBeforeUnmount(() => run++)
         class="dot"
         :class="{ on: i === active }"
         :aria-selected="i === active"
-        :aria-label="`Show ${p.title}`"
+        :aria-label="t('slider.show', { name: p.title })"
         @click="go(i)"
       >
         <i

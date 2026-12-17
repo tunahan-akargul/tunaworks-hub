@@ -1,15 +1,22 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import game from '../data/bloody-pineapple.json'
+import { computed } from 'vue'
+import en from '../data/bloody-pineapple.json'
+import tr from '../data/bloody-pineapple.tr.json'
+import { useI18n } from '../i18n'
+
+const { t, lang, path } = useI18n()
+// Turkish overrides the text; screenshots, trailer and links are shared
+const game = computed(() => (lang.value === 'tr' ? { ...en, ...tr } : en))
 
 const shot = ref<number | null>(null)
 
 function onKey(e: KeyboardEvent) {
   if (shot.value === null) return
   if (e.key === 'Escape') shot.value = null
-  else if (e.key === 'ArrowRight') shot.value = (shot.value + 1) % game.screenshots.length
-  else if (e.key === 'ArrowLeft') shot.value = (shot.value - 1 + game.screenshots.length) % game.screenshots.length
+  else if (e.key === 'ArrowRight') shot.value = (shot.value + 1) % game.value.screenshots.length
+  else if (e.key === 'ArrowLeft') shot.value = (shot.value - 1 + game.value.screenshots.length) % game.value.screenshots.length
 }
 onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
@@ -20,12 +27,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <div class="bg" aria-hidden="true" :style="{ backgroundImage: `url(${game.poster})` }" />
 
     <header class="hero">
-      <RouterLink class="back" to="/games">← All games</RouterLink>
+      <RouterLink class="back" :to="path('/games')">{{ t('bp.back') }}</RouterLink>
       <p class="eyebrow enter">{{ game.studio }} · {{ game.release }}</p>
       <h1 class="enter" style="--d: 80ms">{{ game.title }}</h1>
       <p class="tagline enter" style="--d: 160ms">{{ game.tagline }}</p>
       <div class="cta enter" style="--d: 240ms">
-        <a class="btn" :href="game.steamUrl" target="_blank" rel="noopener">Wishlist on Steam</a>
+        <a class="btn" :href="game.steamUrl" target="_blank" rel="noopener">{{ t('bp.wishlist') }}</a>
       </div>
     </header>
 
@@ -41,7 +48,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         </div>
 
         <div class="block">
-          <h2>Features</h2>
+          <h2>{{ t('bp.features') }}</h2>
           <ul class="features">
             <li v-for="f in game.features" :key="f">{{ f }}</li>
           </ul>
@@ -50,23 +57,23 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </section>
 
       <section v-reveal>
-        <h2 class="label">Screenshots</h2>
+        <h2 class="label">{{ t('bp.shots') }}</h2>
         <div class="shots">
-          <button v-for="(src, i) in game.screenshots" :key="src" type="button" class="shot" :aria-label="`Open screenshot ${i + 1}`" @click="shot = i">
-            <img :src="src" :alt="`Bloody Pineapple screenshot ${i + 1}`" loading="lazy" />
+          <button v-for="(src, i) in game.screenshots" :key="src" type="button" class="shot" :aria-label="`${t('bp.openShot')} ${i + 1}`" @click="shot = i">
+            <img :src="src" :alt="`${t('bp.shot')} ${i + 1}`" loading="lazy" />
           </button>
         </div>
       </section>
 
       <section class="info" v-reveal>
         <div class="panel">
-          <h2 class="label">Details</h2>
+          <h2 class="label">{{ t('bp.details') }}</h2>
           <dl>
             <template v-for="[k, v] in game.details" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></template>
           </dl>
         </div>
         <div class="panel">
-          <h2 class="label">System requirements</h2>
+          <h2 class="label">{{ t('bp.req') }}</h2>
           <div v-for="(rows, level) in game.requirements" :key="level" class="req">
             <h3>{{ level }}</h3>
             <dl>
@@ -77,14 +84,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </section>
 
       <div class="end" v-reveal>
-        <a class="btn" :href="game.steamUrl" target="_blank" rel="noopener">Wishlist on Steam</a>
-        <RouterLink class="ghost" to="/games">Back to all games</RouterLink>
+        <a class="btn" :href="game.steamUrl" target="_blank" rel="noopener">{{ t('bp.wishlist') }}</a>
+        <RouterLink class="ghost" :to="path('/games')">{{ t('bp.backAll') }}</RouterLink>
       </div>
     </main>
 
     <div v-if="shot !== null" class="lightbox" @mousedown.self="shot = null">
-      <img :src="game.screenshots[shot]" :alt="`Bloody Pineapple screenshot ${shot + 1}`" />
-      <button type="button" class="lx" aria-label="Close" @click="shot = null">
+      <img :src="game.screenshots[shot]" :alt="`${t('bp.shot')} ${shot + 1}`" />
+      <button type="button" class="lx" :aria-label="t('bp.close')" @click="shot = null">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
@@ -94,7 +101,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <style scoped>
 /* this page has its own blood-red accent; the rest of the site stays emerald */
 .bp { --accent: #f43f5e; --glow: #e11d48; position: relative; }
-:root[data-theme='light'] .bp { --accent: #be123c; }
 
 .enter { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards; }
 
@@ -110,7 +116,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
   pointer-events: none;
 }
-:root[data-theme='light'] .bg { opacity: 0.18; }
 
 .hero { position: relative; display: flex; flex-direction: column; align-items: center; padding: 140px 24px 56px; text-align: center; }
 .back { align-self: flex-start; margin: 0 auto 36px 0; padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--muted); transition: color 0.15s, background 0.15s; }

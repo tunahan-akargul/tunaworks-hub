@@ -10,9 +10,12 @@ Built with Vue 3, Vue Router, Vite and TypeScript. Deployed to GitHub Pages by G
 | Route | What it is |
 |---|---|
 | `/` | Hero, screenshot slider, skills row |
+| `/bloody-pineapple` | Dedicated page for the Steam game (not in the navbar) |
 | `/games` | Game cards (live first, archived last) with search |
 | `/websites` | Website cards with search |
 | anything else | 404 page |
+
+Every page also exists in Turkish under `/tr/` (`/tr/`, `/tr/games/`, ...). A Turkish browser landing on `/` for the first time is sent to `/tr/` unless the visitor already picked a language with the nav switch.
 
 ## Develop
 
@@ -23,13 +26,20 @@ npm run dev
 
 ## Add a project
 
-1. Add the screenshot to `public/images/` (WebP, about 1100px wide).
-2. Add an entry to `src/data/projects.json`. It shows up in the slider, on its Games/Websites page, in the `⌘K` palette and in the sitemap content automatically.
+1. Add the screenshot to `public/images/` (WebP, about 1100px wide). Any shape works, it is never cropped.
+2. Add an entry to `src/data/projects.json` and its Turkish text to `src/data/projects.tr.json` (same `id`). It shows up in the slider, on its Games/Websites page, in the `⌘K` palette and in the sitemap content automatically.
    - `category`: `game` or `website`
-   - `status`: `live` or `archived` (archived cards have no link)
+   - `status`: `live`, `archived` (no link) or `soon`
    - `glow`: optional color, e.g. `"#22c55e"`, for a special project with a glowing border
+   - `story` / `gallery`: optional, opens the story overlay (text in `src/data/stories.json`, English and Turkish)
 
 Slider order = order in the file.
+
+## Languages
+
+- Interface texts: `src/locales/en.json` and `src/locales/tr.json`.
+- Page titles and descriptions: `src/seo.json` (`en` and `tr`).
+- The Bloody Pineapple page: `src/data/bloody-pineapple.json` (English) and `bloody-pineapple.tr.json` (Turkish overrides).
 
 ## Build
 
@@ -37,6 +47,6 @@ Slider order = order in the file.
 npm run build
 ```
 
-After Vite, `scripts/postbuild.mjs` writes a real `index.html` for each route (own title, description and canonical), `404.html` (noindex), `sitemap.xml`, and puts a plain-HTML copy of each page's content inside `#app` for crawlers and no-JS visitors. GitHub Pages has no server rewrites, so this is what makes `/games` return a 200 instead of a 404.
+After Vite, `scripts/postbuild.mjs` writes a real `index.html` for each route in both languages (own title, description, canonical and hreflang links), `404.html` (noindex), `sitemap.xml`, and puts a plain-HTML copy of each page's content inside `#app` for crawlers and no-JS visitors. GitHub Pages has no server rewrites, so this is what makes `/games` return a 200 instead of a 404.
 
-Page titles and descriptions live in `src/seo.json`.
+The To Do List is a plain static page in `public/todo/` (not part of the Vue app).

@@ -1,61 +1,49 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { platformLabel, projects } from '../data/projects'
+import { platformLabel } from '../data/projects'
+import { useI18n } from '../i18n'
 import { openProject } from '../open'
-import { theme, toggleTheme } from '../theme'
 
 const emit = defineEmits<{ close: [] }>()
 const router = useRouter()
+const { t, path, projects, other, otherPath } = useI18n()
 
+type Group = 'pages' | 'projects' | 'links' | 'actions'
 interface Item {
   id: string
-  group: 'Pages' | 'Projects' | 'Links' | 'Actions'
+  group: Group
   label: string
   hint: string
   run: () => void
 }
 
 const go = (url: string) => () => window.open(url, '_blank', 'noopener')
+const switchLang = () => {
+  try { localStorage.setItem('lang', other.value) } catch { /* storage unavailable */ }
+  router.push(otherPath.value)
+}
 
 const items = computed<Item[]>(() => [
-  { id: 'home', group: 'Pages', label: 'Home', hint: 'tunaworks.site', run: () => router.push('/') },
-  { id: 'games', group: 'Pages', label: 'Games', hint: 'All games', run: () => router.push('/games') },
-  { id: 'websites', group: 'Pages', label: 'Websites', hint: 'All websites', run: () => router.push('/websites') },
-  ...projects
+  { id: 'home', group: 'pages', label: t('nav.home'), hint: t('palette.homeHint'), run: () => router.push(path('/')) },
+  { id: 'games', group: 'pages', label: t('nav.games'), hint: t('palette.gamesHint'), run: () => router.push(path('/games')) },
+  { id: 'websites', group: 'pages', label: t('nav.websites'), hint: t('palette.websitesHint'), run: () => router.push(path('/websites')) },
+  ...projects.value
     .filter((p) => p.url)
     .map<Item>((p) => ({
       id: p.id,
-      group: 'Projects',
+      group: 'projects',
       label: p.title,
       hint: platformLabel[p.platform],
-      run: () => openProject(p, router),
+      run: () => openProject(p, router, path),
     })),
-  { id: 'portfolio', group: 'Links', label: 'Open portfolio', hint: 'tunahanakargul.site', run: go('https://www.tunahanakargul.site') },
-  { id: 'email', group: 'Links', label: 'Send an email', hint: 'tuna.akargul@gmail.com', run: () => (location.href = 'mailto:tuna.akargul@gmail.com') },
-  { id: 'github', group: 'Links', label: 'GitHub', hint: 'tunahan-akargul', run: go('https://github.com/tunahan-akargul') },
-  { id: 'linkedin', group: 'Links', label: 'LinkedIn', hint: 'tunahan-akargul', run: go('https://www.linkedin.com/in/tunahan-akargul/') },
-  {
-    id: 'theme',
-    group: 'Actions',
-    label: theme.value === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
-    hint: 'Theme',
-    run: toggleTheme,
-  },
-  {
-    id: 'copy-email',
-    group: 'Actions',
-    label: 'Copy email address',
-    hint: 'tuna.akargul@gmail.com',
-    run: () => navigator.clipboard?.writeText('tuna.akargul@gmail.com').catch(() => {}),
-  },
-  {
-    id: 'copy',
-    group: 'Actions',
-    label: 'Copy site link',
-    hint: 'tunaworks.site',
-    run: () => navigator.clipboard?.writeText('https://tunaworks.site').catch(() => {}),
-  },
+  { id: 'portfolio', group: 'links', label: t('palette.openPortfolio'), hint: 'tunahanakargul.site', run: go('https://www.tunahanakargul.site') },
+  { id: 'email', group: 'links', label: t('palette.sendEmail'), hint: 'tuna.akargul@gmail.com', run: () => (location.href = 'mailto:tuna.akargul@gmail.com') },
+  { id: 'github', group: 'links', label: 'GitHub', hint: 'tunahan-akargul', run: go('https://github.com/tunahan-akargul') },
+  { id: 'linkedin', group: 'links', label: 'LinkedIn', hint: 'tunahan-akargul', run: go('https://www.linkedin.com/in/tunahan-akargul/') },
+  { id: 'lang', group: 'actions', label: t('palette.switchLang'), hint: t('palette.langHint'), run: switchLang },
+  { id: 'copy-email', group: 'actions', label: t('palette.copyEmail'), hint: 'tuna.akargul@gmail.com', run: () => navigator.clipboard?.writeText('tuna.akargul@gmail.com').catch(() => {}) },
+  { id: 'copy', group: 'actions', label: t('palette.copyLink'), hint: 'tunaworks.site', run: () => navigator.clipboard?.writeText('https://tunaworks.site').catch(() => {}) },
 ])
 
 const query = ref('')
@@ -69,7 +57,7 @@ const filtered = computed(() => {
 })
 
 const groups = computed(() => {
-  const out: { name: string; items: (Item & { index: number })[] }[] = []
+  const out: { name: Group; items: (Item & { index: number })[] }[] = []
   filtered.value.forEach((item, index) => {
     let g = out.find((x) => x.name === item.group)
     if (!g) out.push((g = { name: item.group, items: [] }))
@@ -118,18 +106,18 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="overlay" @mousedown.self="emit('close')">
-    <div class="panel" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="panel" role="dialog" aria-modal="true" :aria-label="t('palette.aria')">
       <div class="top">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
         </svg>
-        <input ref="input" v-model="query" type="text" placeholder="Search projects, links and actions" autocomplete="off" spellcheck="false" aria-label="Command palette search" />
+        <input ref="input" v-model="query" type="text" :placeholder="t('palette.placeholder')" autocomplete="off" spellcheck="false" :aria-label="t('palette.aria')" />
       </div>
 
       <div ref="list" class="list">
         <template v-if="groups.length">
           <div v-for="g in groups" :key="g.name" class="group">
-            <div class="group-name">{{ g.name }}</div>
+            <div class="group-name">{{ t(`palette.${g.name}`) }}</div>
             <button
               v-for="it in g.items"
               :key="it.id"
@@ -144,7 +132,7 @@ onBeforeUnmount(() => {
             </button>
           </div>
         </template>
-        <p v-else class="none">No results for “{{ query }}”.</p>
+        <p v-else class="none">{{ t('palette.none', { q: query }) }}</p>
       </div>
 
     </div>

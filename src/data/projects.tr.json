@@ -1,0 +1,87 @@
+{
+  "bloody-pineapple": {
+    "description": "Gece yarısı bir pizza dükkanı, yasak bir malzeme ve yapılmaması gereken bir hata.",
+    "tags": [
+      "Steam",
+      "Aksiyon",
+      "Macera"
+    ]
+  },
+  "apimeet": {
+    "description": "API bağlantıları için tek platform: hazır şablonlar, iş akışları ve zamanlayıcılarla otomasyon.",
+    "tags": [
+      "Vue.js",
+      "API Entegrasyonu",
+      "SaaS"
+    ]
+  },
+  "picsap": {
+    "description": "Fotoğraflarını internette düzenle. Dosya türünü değiştir, boyutlandır, kırp ve köşeleri yuvarlat. Reklam yok, ödeme yok; her şey tarayıcında çalışır.",
+    "tags": [
+      "JavaScript",
+      "Canvas API",
+      "Web Uygulaması"
+    ]
+  },
+  "alt-f4-2d": {
+    "description": "Masum görünür ama sabrını test eder. 1,5 ayda 5.000 indirmeye ulaştı. Artık Google Play'de yok.",
+    "tags": [
+      "Unity",
+      "C#"
+    ]
+  },
+  "cv-builder": {
+    "description": "Bilgilerini doldur, bir şablon seç ve ATS uyumlu özgeçmişini PDF veya Word olarak indir. İngilizce ve Türkçe.",
+    "tags": [
+      "Vue.js",
+      "TypeScript",
+      "PDF ve Word çıktısı"
+    ]
+  },
+  "wordwise": {
+    "description": "Kelimeleri anlamlarıyla birlikte yaz ve istediğin zaman tekrar et. Dil öğrenenler için basit bir kelime defteri.",
+    "tags": [
+      "JavaScript",
+      "HTML/CSS",
+      "Mobil Web"
+    ]
+  },
+  "bunny-hop": {
+    "description": "Yorucu bir gün için tatlı bir oyun. Yoğun iş günlerine sığar ama göründüğü kadar kolay değil.",
+    "tags": [
+      "Unity",
+      "C#"
+    ]
+  },
+  "mulayim-firarda": {
+    "description": "Mülayim hapishaneden kaçar ve uzun, tehlikeli bir yolla karşılaşır. İlk oyunum. Artık Google Play'de yok.",
+    "tags": [
+      "Unity",
+      "C#"
+    ]
+  },
+  "bostanci-kurban": {
+    "description": "57 yıllık tecrübeye sahip bir kurban hizmeti için web sitesi: hizmetler, süreç, fiyatlar ve iletişim. Serbest çalışma olarak yaptığım bir müşteri projesi.",
+    "tags": [
+      "HTML/CSS",
+      "JavaScript",
+      "Serbest proje"
+    ]
+  },
+  "ktu-lm": {
+    "description": "Bir üniversite için modern öğrenci portalı: dersler, programlar, notlar, burslar ve daha fazlası. Okul derslerinden bir ekip projesi.",
+    "tags": [
+      "Vue.js",
+      "Vuetify",
+      "Ekip projesi"
+    ]
+  },
+  "todo-list": {
+    "description": "İlk web sitem. Görevlerini düzenlemek için basit ve temiz bir yapılacaklar listesi.",
+    "tags": [
+      "JavaScript",
+      "HTML/CSS",
+      "Araç"
+    ]
+  }
+}

@@ -1,20 +1,25 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import HeroBeams from '../components/HeroBeams.vue'
 import ProjectSlider from '../components/ProjectSlider.vue'
 import SkillsMarquee from '../components/SkillsMarquee.vue'
 import TypeWriter from '../components/TypeWriter.vue'
-import { projects } from '../data/projects'
+import { useI18n } from '../i18n'
 
-const phrases = ['Hi there', 'You can look at my projects', 'ALT F4 2D', 'ApiMeet', 'Picsap']
-const headline = ['Games and web apps,', 'built by Tunahan.']
-const words = headline.map((line, li) => ({
-  line: li,
-  words: line.split(' ').map((w, wi) => ({ w, i: (li ? headline[0].split(' ').length : 0) + wi })),
-}))
+const { t, list, path, projects } = useI18n()
 
-const games = projects.filter((p) => p.category === 'game').length
-const sites = projects.filter((p) => p.category === 'website').length
+const phrases = computed(() => list('home.phrases'))
+const words = computed(() => {
+  const headline = [t('home.line1'), t('home.line2')]
+  return headline.map((line, li) => ({
+    line: li,
+    words: line.split(' ').map((w, wi) => ({ w, i: (li ? headline[0].split(' ').length : 0) + wi })),
+  }))
+})
+
+const games = computed(() => projects.value.filter((p) => p.category === 'game').length)
+const sites = computed(() => projects.value.filter((p) => p.category === 'website').length)
 </script>
 
 <template>
@@ -36,8 +41,8 @@ const sites = projects.filter((p) => p.category === 'website').length
     <section class="showcase enter" style="--d: 800ms">
       <ProjectSlider :projects="projects" />
       <div class="browse">
-        <RouterLink class="ghost" to="/games">Browse games <span>{{ games }}</span></RouterLink>
-        <RouterLink class="ghost" to="/websites">Browse websites <span>{{ sites }}</span></RouterLink>
+        <RouterLink class="ghost" :to="path('/games')">{{ t('home.browseGames') }} <span>{{ games }}</span></RouterLink>
+        <RouterLink class="ghost" :to="path('/websites')">{{ t('home.browseWebsites') }} <span>{{ sites }}</span></RouterLink>
       </div>
     </section>
 

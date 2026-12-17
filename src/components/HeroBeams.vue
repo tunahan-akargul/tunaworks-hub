@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { theme } from '../theme'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 
@@ -14,7 +13,6 @@ uniform vec2 uRes;
 uniform float uDpr;
 uniform float uTime;
 uniform vec2 uMouse;
-uniform float uLight;
 uniform vec3 uDeep;
 uniform vec3 uMid;
 uniform vec3 uHi;
@@ -79,8 +77,7 @@ void main() {
     col = f * al + col * (1. - al);
     acc = al + acc * (1. - al);
   }
-  float o = mix(.92, .5, uLight);
-  gl_FragColor = vec4(col * o, acc * o);
+  gl_FragColor = vec4(col * .92, acc * .92);
 }`
 
 let raf = 0
@@ -119,7 +116,7 @@ onMounted(() => {
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
 
   const U = (n: string) => gl.getUniformLocation(prog, n)
-  const uRes = U('uRes'), uDpr = U('uDpr'), uTime = U('uTime'), uMouse = U('uMouse'), uLight = U('uLight')
+  const uRes = U('uRes'), uDpr = U('uDpr'), uTime = U('uTime'), uMouse = U('uMouse')
   const uDeep = U('uDeep'), uMid = U('uMid'), uHi = U('uHi')
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -152,14 +149,12 @@ onMounted(() => {
     gl.uniform3f(uHi, ...hex('--slab-hi'))
   }
   setColors()
-  watch(theme, () => nextTick(setColors))
 
   const draw = (t: number) => {
     gl.uniform2f(uRes, w, h)
     gl.uniform1f(uDpr, dpr)
     gl.uniform1f(uTime, t)
     gl.uniform2f(uMouse, cur.x, cur.y)
-    gl.uniform1f(uLight, theme.value === 'light' ? 1 : 0)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
 

@@ -1,9 +1,13 @@
 <script setup lang="ts">
-const skills = ['Unity', 'C#', 'JavaScript', 'TypeScript', 'Vue.js', 'HTML5', 'CSS3', 'Vite', 'Node.js', 'Git', 'Docker', 'Game Development', 'Frontend', 'Mobile Games']
+import { computed } from 'vue'
+import { useI18n } from '../i18n'
+
+const { t, list } = useI18n()
+const skills = computed(() => list('marquee.skills'))
 </script>
 
 <template>
-  <section class="marquee" aria-label="Skills and tools">
+  <section class="marquee" :aria-label="t('marquee.aria')">
     <div class="track">
       <ul v-for="n in 2" :key="n" :aria-hidden="n === 2">
         <li v-for="s in skills" :key="s">{{ s }}</li>

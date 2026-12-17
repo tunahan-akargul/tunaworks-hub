@@ -1,13 +1,26 @@
 {
   "first-games": {
-    "title": "The story behind my first games",
-    "subtitle": "ALT F4 2D and Mülayim Firarda",
-    "paragraphs": [
-      "These were some of my first games ever. Especially Alt F4 2D was my most successful game — it reached 5,000 downloads in just 1.5 months! With the ad revenue, I earned enough to cover about a month of high school scholarship. It was my first ever earnings from something I created.",
-      "But when I tried to withdraw the money from Google AdMob, I couldn't. The account was registered under my older brother's name because I was only 16 — under the required age. AdMob told me I couldn't access the funds.",
-      "I thought, \"At least I still have my games.\" But a week later, I sold my laptop. The project files were on a flash drive. When I set up my new laptop and checked my backup... I had saved the wrong files. Only the code remained — no assets, no complete projects. And after that I had to remove the project from Google Play Store, that's why the project is not available on Google Play Store.",
-      "I was devastated. I didn't make any games for 2 months. After that, I started 4 new game projects and finished one of them. The others are still waiting — but I know I'll complete them someday.",
-      "It was a painful experience, but it taught me a lot. And I'm still here, still building."
-    ]
+    "en": {
+      "title": "The story behind my first games",
+      "subtitle": "ALT F4 2D and Mülayim Firarda",
+      "paragraphs": [
+        "These were some of my first games ever. Especially Alt F4 2D was my most successful game — it reached 5,000 downloads in just 1.5 months! With the ad revenue, I earned enough to cover about a month of high school scholarship. It was my first ever earnings from something I created.",
+        "But when I tried to withdraw the money from Google AdMob, I couldn't. The account was registered under my older brother's name because I was only 16 — under the required age. AdMob told me I couldn't access the funds.",
+        "I thought, \"At least I still have my games.\" But a week later, I sold my laptop. The project files were on a flash drive. When I set up my new laptop and checked my backup... I had saved the wrong files. Only the code remained — no assets, no complete projects. And after that I had to remove the project from Google Play Store, that's why the project is not available on Google Play Store.",
+        "I was devastated. I didn't make any games for 2 months. After that, I started 4 new game projects and finished one of them. The others are still waiting — but I know I'll complete them someday.",
+        "It was a painful experience, but it taught me a lot. And I'm still here, still building."
+      ]
+    },
+    "tr": {
+      "title": "İlk oyunlarımın hikâyesi",
+      "subtitle": "ALT F4 2D ve Mülayim Firarda",
+      "paragraphs": [
+        "Bunlar yaptığım ilk oyunlardan bazılarıydı. Özellikle Alt F4 2D en başarılı oyunumdu: sadece 1,5 ayda 5.000 indirmeye ulaştı! Reklam gelirleriyle lise burslarımın yaklaşık bir aylık tutarını karşılayacak kadar kazandım. Yaptığım bir şeyden kazandığım ilk paraydı.",
+        "Ama parayı Google AdMob'dan çekmeye çalıştığımda çekemedim. Hesap, yaşım yeterli olmadığı için (sadece 16 yaşındaydım) abimin adına açılmıştı. AdMob paraya erişemeyeceğimi söyledi.",
+        "\"En azından oyunlarım duruyor\" diye düşündüm. Ama bir hafta sonra bilgisayarımı sattım. Proje dosyaları bir flash belleğin içindeydi. Yeni bilgisayarımı kurup yedeğime baktığımda... yanlış dosyaları yedeklediğimi gördüm. Sadece kodlar kalmıştı; ne görseller ne de tam projeler vardı. Sonrasında projeyi Google Play Store'dan kaldırmak zorunda kaldım, bu yüzden proje artık Google Play Store'da yok.",
+        "Çok yıkılmıştım. 2 ay boyunca hiç oyun yapmadım. Sonra 4 yeni oyun projesine başladım ve birini bitirdim. Diğerleri hâlâ bekliyor ama bir gün hepsini tamamlayacağımı biliyorum.",
+        "Acı bir tecrübeydi ama bana çok şey öğretti. Ve hâlâ buradayım, hâlâ üretiyorum."
+      ]
+    }
   }
 }

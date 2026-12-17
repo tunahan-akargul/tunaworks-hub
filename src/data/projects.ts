@@ -33,6 +33,6 @@ export const platformLabel: Record<Platform, string> = {
 export const projects = raw as unknown as Project[]
 
 /** SPA routes (from seo.json) use the router; anything else is a normal link */
-export const isInternal = (url?: string) => !!url && Object.keys(seo).includes(url)
+export const isInternal = (url?: string) => !!url && Object.keys(seo.en).includes(url)
 /** Same-site links (other subdomains or static pages like /todo/) open in the same tab */
 export const isSameSite = (url?: string) => !!url && (url.startsWith('/') || url.includes('.tunaworks.site'))

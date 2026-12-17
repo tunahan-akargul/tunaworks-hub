@@ -2,11 +2,13 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { isInternal, isSameSite, platformLabel, type Project } from '../data/projects'
+import { useI18n } from '../i18n'
 import { storyId } from '../ui'
 import FitImage from './FitImage.vue'
 
 const props = defineProps<{ project: Project; selected?: boolean; eager?: boolean }>()
 
+const { t, path } = useI18n()
 const internal = computed(() => isInternal(props.project.url))
 const isLink = computed(() => !!props.project.url && !internal.value)
 const sameTab = computed(() => isSameSite(props.project.url))
@@ -18,27 +20,27 @@ const sameTab = computed(() => isSameSite(props.project.url))
     class="card"
     :class="{ selected, glow: !!project.glow, archived: project.status === 'archived' }"
     :style="project.glow ? { '--glow': project.glow } : undefined"
-    :to="internal ? project.url : undefined"
+    :to="internal ? path(project.url!) : undefined"
     :href="isLink ? project.url : undefined"
     :target="isLink && !sameTab ? '_blank' : undefined"
     :rel="isLink && !sameTab ? 'noopener' : undefined"
     :data-id="project.id"
   >
     <div class="frame">
-      <FitImage :src="project.image" :alt="`${project.title} screenshot`" :eager="eager" />
+      <FitImage :src="project.image" :alt="`${project.title} ${t('card.shot')}`" :eager="eager" />
     </div>
 
     <div class="body">
       <div class="head">
         <h3>{{ project.title }}</h3>
-        <span v-if="project.status === 'archived'" class="badge">Archived</span>
-        <span v-else-if="project.status === 'soon'" class="badge soon">Coming soon</span>
+        <span v-if="project.status === 'archived'" class="badge">{{ t('card.archived') }}</span>
+        <span v-else-if="project.status === 'soon'" class="badge soon">{{ t('card.soon') }}</span>
         <svg v-else class="arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 11l6-6M6 5h5v5" />
         </svg>
       </div>
       <p class="desc">{{ project.description }}</p>
-      <button v-if="project.story" type="button" class="story" @click.stop.prevent="storyId = project.story!">Read the story <span aria-hidden="true">→</span></button>
+      <button v-if="project.story" type="button" class="story" @click.stop.prevent="storyId = project.story!">{{ t('card.story') }} <span aria-hidden="true">→</span></button>
       <ul class="meta">
         <li class="platform">{{ platformLabel[project.platform] }}</li>
         <li v-for="t in project.tags" :key="t">{{ t }}</li>

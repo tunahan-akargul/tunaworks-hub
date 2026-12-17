@@ -1,18 +1,38 @@
 {
-  "/": {
-    "title": "Tunaworks | Projects by Tunahan Akargül",
-    "description": "Tunahan Akargül, Software Developer & Game Developer. Building games and web applications with passion. Explore my projects, games, websites."
+  "en": {
+    "/": {
+      "title": "Tunaworks | Projects by Tunahan Akargül",
+      "description": "Tunahan Akargül, Software Developer & Game Developer. Building games and web applications with passion. Explore my projects, games, websites."
+    },
+    "/games": {
+      "title": "Games | Tunaworks",
+      "description": "Games made by Tunahan Akargül with Unity and C#: Bunny Hop, ALT F4 2D, Mülayim Firarda and the upcoming Bloody Pineapple."
+    },
+    "/websites": {
+      "title": "Websites | Tunaworks",
+      "description": "Websites and web apps made by Tunahan Akargül: ApiMeet, Picsap, WordWise, CV Builder and more."
+    },
+    "/bloody-pineapple": {
+      "title": "Bloody Pineapple | Tunaworks",
+      "description": "Bloody Pineapple, a story-driven horror game by Exodeep Studio. A late-night pizza shop, a forbidden topping, and a mistake that shouldn't have been made. Coming soon to Steam."
+    }
   },
-  "/games": {
-    "title": "Games | Tunaworks",
-    "description": "Games made by Tunahan Akargül with Unity and C#: Bunny Hop, ALT F4 2D, Mülayim Firarda."
-  },
-  "/websites": {
-    "title": "Websites | Tunaworks",
-    "description": "Websites and web apps made by Tunahan Akargül: ApiMeet, Picsap, WordWise and more."
-  },
-  "/bloody-pineapple": {
-    "title": "Bloody Pineapple | Tunaworks",
-    "description": "Bloody Pineapple, a story-driven horror game by Exodeep Studio. A late-night pizza shop, a forbidden topping, and a mistake that shouldn't have been made. Coming soon to Steam."
+  "tr": {
+    "/": {
+      "title": "Tunaworks | Tunahan Akargül'ün Projeleri",
+      "description": "Tunahan Akargül, Yazılım ve Oyun Geliştirici. Tutkuyla oyunlar ve web uygulamaları geliştiriyorum. Projelerimi, oyunlarımı ve web sitelerimi keşfedin."
+    },
+    "/games": {
+      "title": "Oyunlar | Tunaworks",
+      "description": "Tunahan Akargül'ün Unity ve C# ile yaptığı oyunlar: Bunny Hop, ALT F4 2D, Mülayim Firarda ve yakında çıkacak Bloody Pineapple."
+    },
+    "/websites": {
+      "title": "Web Siteleri | Tunaworks",
+      "description": "Tunahan Akargül'ün yaptığı web siteleri ve uygulamalar: ApiMeet, Picsap, WordWise, CV Builder ve daha fazlası."
+    },
+    "/bloody-pineapple": {
+      "title": "Bloody Pineapple | Tunaworks",
+      "description": "Bloody Pineapple, Exodeep Studio'dan hikâye odaklı bir korku oyunu. Gece yarısı bir pizza dükkanı, yasak bir malzeme ve yapılmaması gereken bir hata. Yakında Steam'de."
+    }
   }
 }

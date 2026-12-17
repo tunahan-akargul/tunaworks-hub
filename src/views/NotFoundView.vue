@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import { useI18n } from '../i18n'
+
+const { t, path } = useI18n()
 </script>
 
 <template>
   <section class="nf">
     <p class="code">404</p>
-    <h1>This page doesn't exist.</h1>
-    <p class="sub">It may have moved, or the link is wrong.</p>
+    <h1>{{ t('nf.title') }}</h1>
+    <p class="sub">{{ t('nf.sub') }}</p>
     <div class="links">
-      <RouterLink class="btn" to="/">Back home</RouterLink>
-      <RouterLink class="ghost" to="/games">Games</RouterLink>
-      <RouterLink class="ghost" to="/websites">Websites</RouterLink>
+      <RouterLink class="btn" :to="path('/')">{{ t('nf.home') }}</RouterLink>
+      <RouterLink class="ghost" :to="path('/games')">{{ t('nav.games') }}</RouterLink>
+      <RouterLink class="ghost" :to="path('/websites')">{{ t('nav.websites') }}</RouterLink>
     </div>
   </section>
 </template>

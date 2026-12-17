@@ -20,22 +20,6 @@
   color-scheme: dark;
 }
 
-:root[data-theme='light'] {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-2: #f3f3f4;
-  --border: rgba(0, 0, 0, 0.09);
-  --border-strong: rgba(0, 0, 0, 0.2);
-  --text: #0b0c0e;
-  --muted: #6b6f78;
-  --accent: #047857;
-  --on-light: #ffffff;
-  --light-btn: #0b0c0e;
-  --key-bg: linear-gradient(#ffffff, #f1f1f2);
-  --grid: rgba(0, 0, 0, 0.06);
-  --key-shadow: 0 1px 0 #fff inset, 0 -1px 0 rgba(0, 0, 0, 0.06) inset, 0 1px 2px rgba(0, 0, 0, 0.12);
-  color-scheme: light;
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 

@@ -2,17 +2,14 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import ProjectCard from '../components/ProjectCard.vue'
-import { projects, type Category } from '../data/projects'
+import type { Category } from '../data/projects'
+import { useI18n } from '../i18n'
 import { openProject } from '../open'
 import { paletteOpen, storyId } from '../ui'
 
 const props = defineProps<{ category: Category }>()
 const router = useRouter()
-
-const copy = {
-  game: { eyebrow: 'Games', title: 'Games I made.', sub: 'Built with Unity and C#, from my very first game to my latest.' },
-  website: { eyebrow: 'Websites', title: 'Websites and web apps.', sub: 'Tools and products built with JavaScript and Vue, all free to use.' },
-} as const
+const { t, path, projects } = useI18n()
 
 const query = ref('')
 const selected = ref(-1)
@@ -20,7 +17,7 @@ const input = ref<HTMLInputElement | null>(null)
 
 const matches = computed(() => {
   const q = query.value.trim().toLowerCase()
-  return projects.filter((p) => {
+  return projects.value.filter((p) => {
     if (p.category !== props.category) return false
     if (!q) return true
     return [p.title, p.description, p.platform, ...p.tags].join(' ').toLowerCase().includes(q)
@@ -59,7 +56,7 @@ function onKey(e: KeyboardEvent) {
     selected.value = selected.value <= 0 ? n - 1 : selected.value - 1
   } else if (e.key === 'Enter' && selected.value >= 0) {
     e.preventDefault()
-    openProject(openable.value[selected.value], router)
+    openProject(openable.value[selected.value], router, path)
   } else return
   nextTick(() => document.querySelector('.card.selected')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
 }
@@ -72,9 +69,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   <div class="page">
     <div class="grid-bg" aria-hidden="true" />
     <header class="intro">
-      <p class="eyebrow enter">{{ copy[category].eyebrow }}</p>
-      <h1 class="enter" style="--d: 60ms">{{ copy[category].title }}</h1>
-      <p class="sub enter" style="--d: 120ms">{{ copy[category].sub }}</p>
+      <p class="eyebrow enter">{{ t(`col.${category}.eyebrow`) }}</p>
+      <h1 class="enter" style="--d: 60ms">{{ t(`col.${category}.title`) }}</h1>
+      <p class="sub enter" style="--d: 120ms">{{ t(`col.${category}.sub`) }}</p>
     </header>
 
     <main class="wrap">
@@ -82,7 +79,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
         </svg>
-        <input ref="input" v-model="query" type="text" :placeholder="`Search ${copy[category].eyebrow.toLowerCase()}`" autocomplete="off" spellcheck="false" :aria-label="`Search ${copy[category].eyebrow.toLowerCase()}`" />
+        <input ref="input" v-model="query" type="text" :placeholder="t(`col.${category}.search`)" autocomplete="off" spellcheck="false" :aria-label="t(`col.${category}.search`)" />
       </label>
 
       <TransitionGroup v-if="live.length" name="list" tag="div" class="grid">
@@ -90,13 +87,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </TransitionGroup>
 
       <template v-if="archived.length">
-        <h2 class="group">Archived</h2>
+        <h2 class="group">{{ t('col.archived') }}</h2>
         <TransitionGroup name="list" tag="div" class="grid">
           <ProjectCard v-for="p in archived" :key="p.id" v-reveal :project="p" :selected="selectedId === p.id" />
         </TransitionGroup>
       </template>
 
-      <p v-if="!matches.length" class="empty">Nothing matches “{{ query }}”.</p>
+      <p v-if="!matches.length" class="empty">{{ t('col.none', { q: query }) }}</p>
     </main>
   </div>
 </template>

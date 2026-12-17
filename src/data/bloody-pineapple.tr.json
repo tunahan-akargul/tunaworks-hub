@@ -1,0 +1,118 @@
+{
+  "tagline": "Gece yarısı bir pizza dükkanı, yasak bir malzeme ve yapılmaması gereken bir hata.",
+  "release": "Çok yakında",
+  "sections": [
+    {
+      "heading": "Gece vardiyası",
+      "paragraphs": [
+        "Pizza dükkanında sakin bir gece daha. Tuhaf müşteriler, daha tuhaf sohbetler ve herkesin bildiği ama kimsenin açıklamadığı eski bir kural: ananas asla pizzaya konmaz.",
+        "Uyarıyı duydun. İnanmadın.",
+        "Sonra biri sana kuralı çiğnemen için yüklü bir para teklif ediyor."
+      ]
+    },
+    {
+      "heading": "Her şey sıradan başlıyor…",
+      "paragraphs": [
+        "Bloody Pineapple sıradan bir gece olarak başlıyor — keskin diyaloglar, tuhaf müşteriler ve sadece bir gece vardiyasının üretebileceği türden bir mizah."
+      ]
+    },
+    {
+      "heading": "…ama öyle kalmıyor",
+      "paragraphs": [
+        "Kural çiğnendiği anda, dükkan artık mantıklı gelmiyor. Gerçeklik bükülüyor. Ardından gelen şey, oyunun hiçbir zaman tam olarak açıklamadığı bir çöküş — ve anlamak için hayatta kalman gereken bir şey."
+      ]
+    }
+  ],
+  "features": [
+    "Tek bir gecede anlatılan bir hikâye",
+    "Gece ilerledikçe değişen atmosferik ortamlar",
+    "Bulmaca çözme — bazı kapılar herkese açılmıyor",
+    "Unutulmaz bir vardiya etrafında kurulu, kısa ve odaklı bir deneyim",
+    "Beklemediğin bir son"
+  ],
+  "closing": "Bazı kurallar bir sebepten vardır. Bunun nedenini birazdan öğreneceksin.",
+  "details": [
+    [
+      "Geliştirici",
+      "Exodeep Studio"
+    ],
+    [
+      "Yayıncı",
+      "Exodeep Studio"
+    ],
+    [
+      "Türler",
+      "Aksiyon, Macera, Bağımsız Yapımcı"
+    ],
+    [
+      "Oyuncu",
+      "Tek oyunculu"
+    ],
+    [
+      "Platformlar",
+      "Windows, macOS"
+    ],
+    [
+      "Diller",
+      "İngilizce, Türkçe"
+    ],
+    [
+      "Çıkış",
+      "Çok yakında"
+    ]
+  ],
+  "requirements": {
+    "Minimum": [
+      [
+        "İşletim sistemi",
+        "Windows 10 64 bit"
+      ],
+      [
+        "İşlemci",
+        "Intel Core i3-4160 / AMD FX-6300"
+      ],
+      [
+        "Bellek",
+        "4 GB RAM"
+      ],
+      [
+        "Ekran kartı",
+        "NVIDIA GeForce GTX 660 / AMD Radeon HD 7850 (2 GB VRAM)"
+      ],
+      [
+        "DirectX",
+        "Sürüm 11"
+      ],
+      [
+        "Depolama",
+        "2 GB kullanılabilir alan"
+      ]
+    ],
+    "Önerilen": [
+      [
+        "İşletim sistemi",
+        "Windows 10/11 64-bit"
+      ],
+      [
+        "İşlemci",
+        "Intel Core i5-6600 / AMD Ryzen 3 1200"
+      ],
+      [
+        "Bellek",
+        "8 GB RAM"
+      ],
+      [
+        "Ekran kartı",
+        "NVIDIA GeForce GTX 1050 / AMD Radeon RX 560 (4 GB VRAM)"
+      ],
+      [
+        "DirectX",
+        "Sürüm 12"
+      ],
+      [
+        "Depolama",
+        "2 GB kullanılabilir alan"
+      ]
+    ]
+  }
+}

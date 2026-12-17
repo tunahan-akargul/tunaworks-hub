@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted } from 'vue'
-import { projects } from '../data/projects'
+import { useI18n } from '../i18n'
 import stories from '../data/stories.json'
 import { storyId } from '../ui'
 
-const story = computed(() => (stories as Record<string, { title: string; subtitle: string; paragraphs: string[] }>)[storyId.value ?? ''])
+const { t, lang, projects } = useI18n()
+type Story = { title: string; subtitle: string; paragraphs: string[] }
+const story = computed(() => (stories as unknown as Record<string, Record<string, Story>>)[storyId.value ?? '']?.[lang.value])
 // the games that share this story, so the gallery covers all of them
-const games = computed(() => projects.filter((p) => p.story === storyId.value && p.gallery?.length))
+const games = computed(() => projects.value.filter((p) => p.story === storyId.value && p.gallery?.length))
 
 const close = () => (storyId.value = null)
 function onKey(e: KeyboardEvent) {
@@ -29,7 +31,7 @@ onBeforeUnmount(() => {
 <template>
   <div v-if="story" class="overlay" @mousedown.self="close">
     <article class="panel" role="dialog" aria-modal="true" :aria-label="story.title">
-      <button type="button" class="x" aria-label="Close" @click="close">
+      <button type="button" class="x" :aria-label="t('story.close')" @click="close">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
 
@@ -38,7 +40,7 @@ onBeforeUnmount(() => {
 
       <div class="gallery">
         <template v-for="g in games" :key="g.id">
-          <img v-for="(src, i) in g.gallery" :key="src" :src="src" :alt="`${g.title} screenshot ${i + 1}`" loading="lazy" />
+          <img v-for="(src, i) in g.gallery" :key="src" :src="src" :alt="`${g.title} ${t('card.shot')} ${i + 1}`" loading="lazy" />
         </template>
       </div>
 

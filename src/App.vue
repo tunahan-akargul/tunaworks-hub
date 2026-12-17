@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
+import { useI18n } from './i18n'
 import CommandPalette from './components/CommandPalette.vue'
 import StoryOverlay from './components/StoryOverlay.vue'
-import ThemeToggle from './components/ThemeToggle.vue'
 import { paletteOpen, storyId } from './ui'
+
+const { t, path, other, otherPath, lang } = useI18n()
+const rememberLang = () => {
+  try { localStorage.setItem('lang', other.value) } catch { /* storage unavailable */ }
+}
 
 function onKey(e: KeyboardEvent) {
   if (paletteOpen.value || storyId.value) return
@@ -21,36 +26,36 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <template>
   <div class="shell">
     <header class="nav-wrap">
-      <nav class="nav" aria-label="Main">
-        <RouterLink class="brand" to="/" aria-label="Tunaworks home">
+      <nav class="nav" :aria-label="t('nav.main')">
+        <RouterLink class="brand" :to="path('/')" :aria-label="t('nav.homeLabel')">
           <img src="/logo.png" alt="" width="22" height="22" />
           <span>tunaworks</span>
         </RouterLink>
         <div class="links">
-          <RouterLink to="/">Home</RouterLink>
-          <RouterLink to="/games">Games</RouterLink>
-          <RouterLink to="/websites">Websites</RouterLink>
+          <RouterLink :to="path('/')">{{ t('nav.home') }}</RouterLink>
+          <RouterLink :to="path('/games')">{{ t('nav.games') }}</RouterLink>
+          <RouterLink :to="path('/websites')">{{ t('nav.websites') }}</RouterLink>
         </div>
         <div class="actions">
-          <ThemeToggle />
-          <button type="button" class="icon-btn" aria-label="Search and commands" @click="paletteOpen = true">
+          <RouterLink class="lang" :to="otherPath" :title="t('lang.otherName')" :aria-label="t('lang.switch')" hreflang="tr" @click="rememberLang">{{ t('lang.other') }}</RouterLink>
+          <button type="button" class="icon-btn" :aria-label="t('nav.search')" @click="paletteOpen = true">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
             </svg>
           </button>
-          <a class="btn" href="https://www.tunahanakargul.site" target="_blank" rel="noopener">Portfolio</a>
+          <a class="btn" href="https://www.tunahanakargul.site" target="_blank" rel="noopener">{{ t('nav.portfolio') }}</a>
         </div>
       </nav>
     </header>
 
-    <RouterView />
+    <RouterView :key="lang" />
 
     <footer class="footer">
       <span>© {{ new Date().getFullYear() }} Tunahan Akargül</span>
-      <a href="https://www.tunahanakargul.site" target="_blank" rel="noopener">Portfolio</a>
+      <a href="https://www.tunahanakargul.site" target="_blank" rel="noopener">{{ t('nav.portfolio') }}</a>
       <a href="https://github.com/tunahan-akargul" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/tunahan-akargul/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:tuna.akargul@gmail.com">Email</a>
+      <a href="mailto:tuna.akargul@gmail.com">{{ t('footer.email') }}</a>
     </footer>
 
     <CommandPalette v-if="paletteOpen" @close="paletteOpen = false" />
@@ -99,6 +104,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .links a:hover { color: var(--text); background: var(--surface-2); }
 .links a.router-link-exact-active { color: var(--text); background: var(--surface-2); }
 .actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.lang {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.lang:hover { color: var(--text); background: var(--surface-2); border-color: var(--border-strong); }
 .icon-btn {
   display: grid;
   place-items: center;
