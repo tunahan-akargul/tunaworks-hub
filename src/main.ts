@@ -8,4 +8,7 @@ import { router } from './router'
 import { vReveal } from './reveal'
 import './style.css'
 
+// dev only: ?palette=emerald previews a color palette (stripped from the production build)
+if (import.meta.env.DEV) (await import('./palettes')).applyPalettePreview()
+
 createApp(App).use(router).directive('reveal', vReveal).mount('#app')

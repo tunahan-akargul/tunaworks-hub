@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { theme } from '../theme'
 
 const canvas = ref<HTMLCanvasElement | null>(null)
@@ -15,6 +15,9 @@ uniform float uDpr;
 uniform float uTime;
 uniform vec2 uMouse;
 uniform float uLight;
+uniform vec3 uDeep;
+uniform vec3 uMid;
+uniform vec3 uHi;
 
 float hash(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * .1031);
@@ -65,9 +68,9 @@ void main() {
     vec2 g = vec2(u - mu, v - mv);
     float glow = exp(-dot(g, g) / (2. * 240. * 240.));
 
-    vec3 deep = vec3(.36, .02, .06);
-    vec3 mid = vec3(.80, .09, .17);
-    vec3 hi = vec3(.96, .30, .36);
+    vec3 deep = uDeep;
+    vec3 mid = uMid;
+    vec3 hi = uHi;
     float t = face * .65 + (1. - ua) * .4 + glow * .45;
     vec3 f = mix(deep, mid, smoothstep(0., .9, t));
     f = mix(f, hi, smoothstep(.85, 1.2, t) * .5);
@@ -117,6 +120,7 @@ onMounted(() => {
 
   const U = (n: string) => gl.getUniformLocation(prog, n)
   const uRes = U('uRes'), uDpr = U('uDpr'), uTime = U('uTime'), uMouse = U('uMouse'), uLight = U('uLight')
+  const uDeep = U('uDeep'), uMid = U('uMid'), uHi = U('uHi')
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const target = { x: 0.5, y: 0.4 }
@@ -137,6 +141,18 @@ onMounted(() => {
     el.height = Math.max(1, Math.round(h * dpr))
     gl.viewport(0, 0, el.width, el.height)
   }
+
+  const hex = (name: string): [number, number, number] => {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace('#', '')
+    return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16) / 255) as [number, number, number]
+  }
+  const setColors = () => {
+    gl.uniform3f(uDeep, ...hex('--slab-deep'))
+    gl.uniform3f(uMid, ...hex('--slab-mid'))
+    gl.uniform3f(uHi, ...hex('--slab-hi'))
+  }
+  setColors()
+  watch(theme, () => nextTick(setColors))
 
   const draw = (t: number) => {
     gl.uniform2f(uRes, w, h)
