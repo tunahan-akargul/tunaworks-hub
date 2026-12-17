@@ -32,8 +32,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         </div>
         <div class="actions">
           <ThemeToggle />
-          <button type="button" class="palette-btn" aria-label="Open command palette" @click="paletteOpen = true">
-            <kbd class="key">⌘</kbd><kbd class="key">K</kbd>
+          <button type="button" class="icon-btn" aria-label="Search and commands" @click="paletteOpen = true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+            </svg>
           </button>
           <a class="btn" href="https://www.tunahanakargul.site" target="_blank" rel="noopener">Portfolio</a>
         </div>
@@ -95,7 +97,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .links a:hover { color: var(--text); background: var(--surface-2); }
 .links a.router-link-exact-active { color: var(--text); background: var(--surface-2); }
 .actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
-.palette-btn { display: inline-flex; gap: 3px; padding: 4px; border: 0; background: transparent; cursor: pointer; }
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.icon-btn:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
 .btn {
   padding: 6px 14px;
   border-radius: 8px;
@@ -127,7 +141,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 @media (max-width: 760px) {
   .nav { grid-template-columns: auto 1fr auto; padding-left: 12px; }
-  .brand span, .btn, .palette-btn { display: none; }
+  .brand span, .btn { display: none; }
   .links { justify-content: center; }
   .links a { padding: 6px 9px; }
 }

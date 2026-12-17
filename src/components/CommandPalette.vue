@@ -148,10 +148,6 @@ onBeforeUnmount(() => {
         <p v-else class="none">No results for “{{ query }}”.</p>
       </div>
 
-      <div class="foot" aria-hidden="true">
-        <span><kbd class="key">↑</kbd><kbd class="key">↓</kbd> navigate</span>
-        <span><kbd class="key">⏎</kbd> select</span>
-      </div>
     </div>
   </div>
 </template>
@@ -204,8 +200,6 @@ onBeforeUnmount(() => {
 .row .key { margin-left: 4px; }
 .none { margin: 0; padding: 32px 0; text-align: center; color: var(--muted); font-size: 14px; }
 
-.foot { display: flex; gap: 18px; padding: 10px 16px; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.foot span { display: inline-flex; align-items: center; gap: 6px; }
 
 @keyframes fade { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }

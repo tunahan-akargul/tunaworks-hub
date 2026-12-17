@@ -86,7 +86,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
         </svg>
         <input ref="input" v-model="query" type="text" :placeholder="`Search ${copy[category].eyebrow.toLowerCase()}`" autocomplete="off" spellcheck="false" :aria-label="`Search ${copy[category].eyebrow.toLowerCase()}`" />
-        <kbd class="key">/</kbd>
       </label>
 
       <TransitionGroup v-if="live.length" name="list" tag="div" class="grid">
