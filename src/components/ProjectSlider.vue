@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { isInternal, isSameSite, type Project } from '../data/projects'
+import FitImage from './FitImage.vue'
 
 const props = defineProps<{ projects: Project[] }>()
 
@@ -77,15 +78,9 @@ onBeforeUnmount(() => run++)
       @focusout="paused = false"
     >
       <div class="viewport">
-        <img
-          v-for="(p, i) in projects"
-          :key="p.id"
-          :src="p.image"
-          :alt="i === active ? `${p.title} screenshot` : ''"
-          :class="{ on: i === active }"
-          :loading="i < 2 ? 'eager' : 'lazy'"
-          decoding="async"
-        />
+        <div v-for="(p, i) in projects" :key="p.id" class="slide" :class="{ on: i === active }">
+          <FitImage :src="p.image" :alt="i === active ? `${p.title} screenshot` : ''" :eager="i < 2" />
+        </div>
         <span v-if="current.url" class="go" aria-hidden="true">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l6-6M6 5h5v5" /></svg>
         </span>
@@ -136,7 +131,7 @@ onBeforeUnmount(() => run++)
 
 .viewport {
   position: relative;
-  aspect-ratio: 16 / 7.6;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -144,21 +139,17 @@ onBeforeUnmount(() => run++)
   isolation: isolate;
 }
 
-/* slow zoom while shown, crossfade between slides; the zoom resets only after the fade ends */
-.viewport img {
+/* gentle zoom while shown, crossfade between slides; the zoom resets only after the fade ends */
+.slide {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
   opacity: 0;
   transform: scale(1);
   transition: opacity 0.9s ease, transform 0s linear 0.9s;
 }
-.viewport img.on {
+.slide.on {
   opacity: 1;
-  transform: scale(1.09);
+  transform: scale(1.03);
   transition: opacity 0.9s ease, transform 8s linear;
 }
 

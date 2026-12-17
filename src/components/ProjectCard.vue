@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { isInternal, isSameSite, platformLabel, type Project } from '../data/projects'
 import { storyId } from '../ui'
+import FitImage from './FitImage.vue'
 
 const props = defineProps<{ project: Project; selected?: boolean; eager?: boolean }>()
 
@@ -24,7 +25,7 @@ const sameTab = computed(() => isSameSite(props.project.url))
     :data-id="project.id"
   >
     <div class="frame">
-      <img :src="project.image" :alt="`${project.title} screenshot`" :loading="eager ? 'eager' : 'lazy'" decoding="async" />
+      <FitImage :src="project.image" :alt="`${project.title} screenshot`" :eager="eager" />
     </div>
 
     <div class="body">
@@ -87,14 +88,13 @@ a.card.glow:hover, .card.glow.selected {
 
 .frame {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--bg);
 }
-.frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.archived:not(.glow) .frame img { filter: grayscale(0.6) brightness(0.8); }
+.archived:not(.glow) .frame { filter: grayscale(0.6) brightness(0.8); }
 
 .body { display: flex; flex-direction: column; gap: 8px; padding: 0 10px; flex: 1; }
 .head { display: flex; align-items: center; gap: 10px; }
