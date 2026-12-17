@@ -74,7 +74,8 @@
       "Vue.js",
       "Vuetify",
       "Ekip projesi"
-    ]
+    ],
+    "title": "KTÜ Öğrenci Bilgi Sistemi"
   },
   "todo-list": {
     "description": "İlk web sitem. Görevlerini düzenlemek için basit ve temiz bir yapılacaklar listesi.",
@@ -82,6 +83,25 @@
       "JavaScript",
       "HTML/CSS",
       "Araç"
+    ]
+  },
+  "course-dashboard": {
+    "title": "Ders Deneyimi Panosu",
+    "description": "Haftalık yol haritası, öğrenme hedefleri ve görevleri tek ekranda gösteren ders panosu; ilerleme takibi, arama ve filtrelerle. Üniversite dersinden bir ekip projesi.",
+    "tags": [
+      "Vue.js",
+      "TypeScript",
+      "Ekip projesi"
+    ]
+  },
+  "skill-map": {
+    "title": "Yetkinlik Haritası",
+    "description": "Öğrenci yetkinliklerini sektör ve pozisyon beklentileriyle PostgreSQL üzerinde karşılaştırır: yetkinlik boşluğu raporları, rol bazlı giriş ve SQL filtreleme. Üniversite dersinden bir ekip projesi; yerelde çalışır, bu yüzden kodu GitHub'da.",
+    "tags": [
+      "Vue.js",
+      "Node.js",
+      "PostgreSQL",
+      "Ekip projesi"
     ]
   }
 }

@@ -54,8 +54,9 @@ function fallback(key, lang) {
       .filter((p) => !category[key] || p.category === category[key])
       .map((p) => {
         const description = lang === 'tr' ? projectsTr[p.id]?.description ?? p.description : p.description
+        const name = lang === 'tr' ? projectsTr[p.id]?.title ?? p.title : p.title
         const href = p.url && p.url.startsWith('/') && Object.keys(seo.en).includes(p.url) ? pathFor(p.url, lang) : p.url
-        return `<li>${href ? `<a href="${esc(href)}">${esc(p.title)}</a>` : esc(p.title)}: ${esc(description)}</li>`
+        return `<li>${href ? `<a href="${esc(href)}">${esc(name)}</a>` : esc(name)}: ${esc(description)}</li>`
       })
       .join('')
     body = `<p>${esc(seo[lang][key].description)}</p><ul>${items}</ul>`

@@ -162,6 +162,37 @@
     "url": "https://ktu-lm.tunaworks.site"
   },
   {
+    "id": "course-dashboard",
+    "title": "Course Dashboard",
+    "description": "A course dashboard with a weekly roadmap, learning goals and tasks, plus progress tracking, search and filters. A university team project.",
+    "tags": [
+      "Vue.js",
+      "TypeScript",
+      "Team project"
+    ],
+    "category": "website",
+    "platform": "web",
+    "status": "live",
+    "image": "/images/course-dashboard.webp",
+    "url": "https://course-dashboard.tunaworks.site"
+  },
+  {
+    "id": "skill-map",
+    "title": "Skill Map",
+    "description": "Compares student skills with industry and job requirements on a PostgreSQL database: skill-gap reports, role-based logins and SQL filtering. A university team project that runs locally, so the code is on GitHub.",
+    "tags": [
+      "Vue.js",
+      "Node.js",
+      "PostgreSQL",
+      "Team project"
+    ],
+    "category": "website",
+    "platform": "web",
+    "status": "live",
+    "image": "/images/skill-map.webp",
+    "url": "https://github.com/Thunder1200/YG-Proje2"
+  },
+  {
     "id": "todo-list",
     "title": "To Do List",
     "description": "My first website. A simple, clean to-do list to organize your tasks.",

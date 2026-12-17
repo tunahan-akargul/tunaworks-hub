@@ -82,7 +82,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         <input ref="input" v-model="query" type="text" :placeholder="t(`col.${category}.search`)" autocomplete="off" spellcheck="false" :aria-label="t(`col.${category}.search`)" />
       </label>
 
-      <TransitionGroup v-if="live.length" name="list" tag="div" class="grid">
+      <TransitionGroup v-if="live.length" name="list" tag="div" class="grid" :class="{ wide: category === 'website' }">
         <ProjectCard v-for="(p, i) in live" :key="p.id" v-reveal :project="p" :selected="selectedId === p.id" :eager="i < 2" />
       </TransitionGroup>
 
@@ -140,6 +140,7 @@ h1 { margin: 0; font-size: clamp(34px, 6vw, 56px); font-weight: 600; line-height
 .search input::placeholder { color: var(--muted); }
 
 .grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .group { margin: 56px 0 18px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--muted); }
 
 .list-move, .list-enter-active, .list-leave-active { transition: opacity 0.2s, transform 0.2s; }
@@ -148,8 +149,11 @@ h1 { margin: 0; font-size: clamp(34px, 6vw, 56px); font-weight: 600; line-height
 
 .empty { text-align: center; color: var(--muted); padding: 64px 0; margin: 0; }
 
+@media (max-width: 1000px) {
+  .grid.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 720px) {
   .intro { padding-top: 130px; }
-  .grid { grid-template-columns: 1fr; }
+  .grid, .grid.wide { grid-template-columns: 1fr; }
 }
 </style>
