@@ -61,7 +61,7 @@ h1 { margin: 0; font-size: clamp(31px, 7vw, 64px); font-weight: 600; line-height
 @keyframes word { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } }
 
 
-.showcase { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 24px 88px; }
+.showcase { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 24px 88px; }
 .browse { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 56px; }
 .ghost {
   display: inline-flex;

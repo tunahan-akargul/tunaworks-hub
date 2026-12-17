@@ -168,7 +168,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px 22px;
-  max-width: 1040px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 28px 24px 40px;
   border-top: 1px solid var(--border);

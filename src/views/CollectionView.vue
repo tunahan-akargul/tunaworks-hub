@@ -107,7 +107,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 h1 { margin: 0; font-size: clamp(34px, 6vw, 56px); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; }
 .sub { margin: 16px 0 0; max-width: 520px; color: var(--muted); }
 
-.wrap { position: relative; max-width: 1040px; margin: 0 auto; padding: 0 24px 96px; }
+.wrap { position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; }
 
 .search {
   display: flex;

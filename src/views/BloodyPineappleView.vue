@@ -120,7 +120,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .hero { position: relative; display: flex; flex-direction: column; align-items: center; padding: 140px 24px 56px; text-align: center; }
 .back { align-self: flex-start; margin: 0 auto 36px 0; padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--muted); transition: color 0.15s, background 0.15s; }
 .back:hover { color: var(--text); background: var(--surface-2); }
-.hero { max-width: 1040px; margin: 0 auto; }
+.hero { max-width: 1120px; margin: 0 auto; }
 .eyebrow { margin: 0 0 14px; font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
 h1 { margin: 0; font-family: 'Unbounded Variable', var(--font-sans); font-size: clamp(34px, 7vw, 72px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: var(--accent); }
 .tagline { margin: 22px 0 0; max-width: 560px; font-size: clamp(16px, 2vw, 19px); color: var(--text); opacity: 0.85; }
@@ -131,7 +131,7 @@ h1 { margin: 0; font-family: 'Unbounded Variable', var(--font-sans); font-size: 
 .ghost { display: inline-block; padding: 11px 20px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; font-weight: 500; transition: background 0.15s, border-color 0.15s; }
 .ghost:hover { background: var(--surface-2); border-color: var(--border-strong); }
 
-.wrap { position: relative; max-width: 1040px; margin: 0 auto; padding: 0 24px 100px; display: flex; flex-direction: column; gap: 88px; }
+.wrap { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 24px 100px; display: flex; flex-direction: column; gap: 88px; }
 
 .trailer { padding: 8px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--glow) 45%, transparent); border-radius: 16px; box-shadow: 0 0 70px -16px color-mix(in srgb, var(--glow) 55%, transparent); }
 .trailer video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; }
