@@ -25,7 +25,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 <template>
   <div class="shell">
-    <div class="page-grid" aria-hidden="true" />
+    <div class="ambient" aria-hidden="true"><i /><i /><i /></div>
     <header class="nav-wrap">
       <nav class="nav" :aria-label="t('nav.main')">
         <RouterLink class="brand" :to="path('/')" :aria-label="t('nav.homeLabel')">
@@ -67,20 +67,22 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <style scoped>
 .shell { position: relative; min-height: 100vh; overflow-x: clip; }
 
-/* a faint hairline grid behind every page, fading toward the top and bottom edges of the screen */
-.page-grid {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center top;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
-  mask-composite: intersect;
+/* three very dark tinted lights that drift slowly behind every page; transform-only, so it stays cheap */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ambient i {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
 }
+.ambient i:nth-child(1) { top: -30vmax; left: -15vmax; background: rgba(16, 185, 129, 0.13); animation: drift-a 38s ease-in-out infinite alternate; }
+.ambient i:nth-child(2) { bottom: -35vmax; right: -20vmax; background: rgba(30, 90, 200, 0.12); animation: drift-b 46s ease-in-out infinite alternate; }
+.ambient i:nth-child(3) { top: 25vh; left: 35vw; width: 45vmax; height: 45vmax; background: rgba(13, 148, 136, 0.08); animation: drift-c 54s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate(28vw, 22vh) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(-30vw, -18vh) scale(1.2); } }
+@keyframes drift-c { to { transform: translate(-22vw, 20vh) scale(0.85); } }
 
 /* nav */
 .nav-wrap { position: fixed; inset: 16px 16px auto; z-index: 20; display: flex; justify-content: center; pointer-events: none; }
