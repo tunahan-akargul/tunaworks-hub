@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple, clean to-do list to organize your tasks. My first website.">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dela+Gothic+One&family=Teko:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <title>To Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <style>.backLink{position:fixed;top:16px;left:16px;z-index:5;padding:6px 12px;border-radius:8px;background:rgba(0,0,0,.35);color:#fff;font:500 14px Inter,system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(6px)}.backLink:hover{background:rgba(0,0,0,.55)}</style>
+</head>
+
+<body>
+
+    <a class="backLink" href="/websites/">← tunaworks</a>
+
+    <p class="firstTitle">Write a mission.</p><br>
+    <input type="text" id="inputText" class="inputText" placeholder="Just Do It."><br>
+    <p class="everydayText" id="everydayText">Everyday</p><button id="everyday" class="everyday"></button><br>
+    <div class="choiceDiv1">
+        <label class="selectText">Day</label>
+        <label class="selectText">Month</label>
+        <label class="selectText">Year</label>
+    </div><br>
+    <div class="choiceDiv2">
+        <input type="text" id="day" class="choice" maxlength="2" placeholder="DD">
+        <input type="text" id="month" class="choice" maxlength="2" placeholder="MM" minlength="2">
+        <input type="text" id="year" class="choice" maxlength="4" placeholder="YYYY" style="width: 100px;">
+    </div>
+    <br>
+    <button class="makeMissionButton" id="makeMissionButton">ADD TO MISSIONS</button><br>
+    <label class="errorMessage" id="errorMessage"></label>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

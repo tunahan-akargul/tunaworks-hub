@@ -37,7 +37,7 @@ function fallback(path) {
   } else {
     const list = projects.filter((p) => !category[path] || p.category === category[path])
     const items = list
-      .map((p) => `<li>${p.url ? `<a href="${esc(p.url.startsWith('/') ? p.url + '/' : p.url)}">${esc(p.title)}</a>` : esc(p.title)}: ${esc(p.description)}</li>`)
+      .map((p) => `<li>${p.url ? `<a href="${esc(p.url.startsWith('/') && !p.url.endsWith('/') ? p.url + '/' : p.url)}">${esc(p.title)}</a>` : esc(p.title)}: ${esc(p.description)}</li>`)
       .join('')
     body = `<p>${esc(seo[path].description)}</p><ul>${items}</ul>`
   }

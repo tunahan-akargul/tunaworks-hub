@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { isInternal, type Project } from '../data/projects'
+import { isInternal, isSameSite, type Project } from '../data/projects'
 
 const props = defineProps<{ projects: Project[] }>()
 
@@ -14,6 +14,7 @@ const descIn = ref(false)
 
 const current = computed(() => props.projects[active.value])
 const internal = computed(() => isInternal(current.value.url))
+const sameSite = computed(() => isSameSite(current.value.url))
 
 const go = (i: number) => (active.value = (i + props.projects.length) % props.projects.length)
 const next = () => go(active.value + 1)
@@ -67,8 +68,8 @@ onBeforeUnmount(() => run++)
       :style="current.glow ? { '--glow': current.glow } : undefined"
       :to="internal ? current.url : undefined"
       :href="current.url && !internal ? current.url : undefined"
-      :target="current.url && !internal ? '_blank' : undefined"
-      :rel="current.url && !internal ? 'noopener' : undefined"
+      :target="current.url && !sameSite ? '_blank' : undefined"
+      :rel="current.url && !sameSite ? 'noopener' : undefined"
       :aria-label="current.url ? `Open ${current.title}` : undefined"
       @mouseenter="paused = true"
       @mouseleave="paused = false"

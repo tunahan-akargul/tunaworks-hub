@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { isInternal, platformLabel, type Project } from '../data/projects'
+import { isInternal, isSameSite, platformLabel, type Project } from '../data/projects'
 import { storyId } from '../ui'
 
 const props = defineProps<{ project: Project; selected?: boolean; eager?: boolean }>()
 
 const internal = computed(() => isInternal(props.project.url))
 const isLink = computed(() => !!props.project.url && !internal.value)
-const sameTab = computed(() => props.project.url?.includes('.tunaworks.site'))
+const sameTab = computed(() => isSameSite(props.project.url))
 </script>
 
 <template>
