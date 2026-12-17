@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import ProjectCard from '../components/ProjectCard.vue'
 import { projects, type Category } from '../data/projects'
-import { paletteOpen } from '../ui'
+import { openProject } from '../open'
+import { paletteOpen, storyId } from '../ui'
 
 const props = defineProps<{ category: Category }>()
+const router = useRouter()
 
 const copy = {
   game: { eyebrow: 'Games', title: 'Games I made.', sub: 'Built with Unity and C#, from my very first game to my latest.' },
@@ -32,14 +35,8 @@ watch([query, () => props.category], () => {
   selected.value = query.value.trim() ? 0 : -1
 })
 
-function open(p?: (typeof projects)[number]) {
-  if (!p?.url) return
-  if (p.url.includes('.tunaworks.site')) location.href = p.url
-  else window.open(p.url, '_blank', 'noopener')
-}
-
 function onKey(e: KeyboardEvent) {
-  if (paletteOpen.value) return
+  if (paletteOpen.value || storyId.value) return
   const typing = (e.target as HTMLElement)?.tagName === 'INPUT'
   if (e.key === '/' && !typing) {
     e.preventDefault()
@@ -62,7 +59,7 @@ function onKey(e: KeyboardEvent) {
     selected.value = selected.value <= 0 ? n - 1 : selected.value - 1
   } else if (e.key === 'Enter' && selected.value >= 0) {
     e.preventDefault()
-    open(openable.value[selected.value])
+    openProject(openable.value[selected.value], router)
   } else return
   nextTick(() => document.querySelector('.card.selected')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
 }

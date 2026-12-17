@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { platformLabel, projects } from '../data/projects'
+import { openProject } from '../open'
 import { theme, toggleTheme } from '../theme'
 
 const emit = defineEmits<{ close: [] }>()
@@ -28,7 +29,7 @@ const items = computed<Item[]>(() => [
       group: 'Projects',
       label: p.title,
       hint: platformLabel[p.platform],
-      run: () => (p.url!.includes('.tunaworks.site') ? (location.href = p.url!) : window.open(p.url, '_blank', 'noopener')),
+      run: () => openProject(p, router),
     })),
   { id: 'portfolio', group: 'Links', label: 'Open portfolio', hint: 'tunahanakargul.site', run: go('https://www.tunahanakargul.site') },
   { id: 'email', group: 'Links', label: 'Send an email', hint: 'tuna.akargul@gmail.com', run: () => (location.href = 'mailto:tuna.akargul@gmail.com') },

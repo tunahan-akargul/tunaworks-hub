@@ -10,6 +10,7 @@ export const router = createRouter({
   routes: [
     { path: '/', component: HomeView, meta: meta('/') },
     { path: '/games', component: () => import('./views/CollectionView.vue'), props: { category: 'game' }, meta: meta('/games') },
+    { path: '/bloody-pineapple', component: () => import('./views/BloodyPineappleView.vue'), meta: meta('/bloody-pineapple') },
     { path: '/websites', component: () => import('./views/CollectionView.vue'), props: { category: 'website' }, meta: meta('/websites') },
     {
       path: '/:pathMatch(.*)*',

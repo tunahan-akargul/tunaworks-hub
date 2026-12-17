@@ -1,5 +1,21 @@
 [
   {
+    "id": "bloody-pineapple",
+    "title": "Bloody Pineapple",
+    "description": "A late-night pizza shop, a forbidden topping, and a mistake that shouldn't have been made.",
+    "tags": [
+      "Steam",
+      "Action",
+      "Adventure"
+    ],
+    "category": "game",
+    "platform": "pc",
+    "status": "soon",
+    "image": "/images/bloody-pineapple/card.webp",
+    "url": "/bloody-pineapple",
+    "glow": "#e11d48"
+  },
+  {
     "id": "apimeet",
     "title": "ApiMeet",
     "description": "One platform for API connections: ready-made templates, workflows and automation with schedulers.",
@@ -42,7 +58,30 @@
     "platform": "android",
     "status": "archived",
     "image": "/images/alt-f4-2d.webp",
-    "glow": "#3b9eff"
+    "glow": "#3b9eff",
+    "story": "first-games",
+    "gallery": [
+      "/images/alt-f4-2d/1.webp",
+      "/images/alt-f4-2d/2.webp",
+      "/images/alt-f4-2d/3.webp",
+      "/images/alt-f4-2d/4.webp",
+      "/images/alt-f4-2d/5.webp"
+    ]
+  },
+  {
+    "id": "cv-builder",
+    "title": "CV Builder",
+    "description": "Fill in your details, pick a template and download an ATS-friendly CV as PDF or Word, in English or Turkish.",
+    "tags": [
+      "Vue.js",
+      "TypeScript",
+      "PDF & Word export"
+    ],
+    "category": "website",
+    "platform": "web",
+    "status": "live",
+    "image": "/images/cv-builder.webp",
+    "url": "https://cvbuilder.tunaworks.site"
   },
   {
     "id": "wordwise",
@@ -84,7 +123,43 @@
     "category": "game",
     "platform": "android",
     "status": "archived",
-    "image": "/images/mulayim-firarda.webp"
+    "image": "/images/mulayim-firarda.webp",
+    "story": "first-games",
+    "gallery": [
+      "/images/mulayim-firarda/1.webp",
+      "/images/mulayim-firarda/2.webp",
+      "/images/mulayim-firarda/3.webp"
+    ]
+  },
+  {
+    "id": "bostanci-kurban",
+    "title": "Bostancı Kurban",
+    "description": "A website for a family kurban service with 57 years of experience: services, process, prices and contact. A freelance client project.",
+    "tags": [
+      "HTML/CSS",
+      "JavaScript",
+      "Freelance"
+    ],
+    "category": "website",
+    "platform": "web",
+    "status": "live",
+    "image": "/images/bostanci-kurban.webp",
+    "url": "https://bostancikurban.com"
+  },
+  {
+    "id": "ktu-lm",
+    "title": "KTÜ Student Information System",
+    "description": "A modern student portal for a university: courses, schedules, grades, scholarships and more. A team project from my school lessons.",
+    "tags": [
+      "Vue.js",
+      "Vuetify",
+      "Team project"
+    ],
+    "category": "website",
+    "platform": "web",
+    "status": "live",
+    "image": "/images/ktu.webp",
+    "url": "https://ktu-lm.tunaworks.site"
   },
   {
     "id": "todo-list",

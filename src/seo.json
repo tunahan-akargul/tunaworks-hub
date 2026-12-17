@@ -10,5 +10,9 @@
   "/websites": {
     "title": "Websites | Tunaworks",
     "description": "Websites and web apps made by Tunahan Akargül: ApiMeet, Picsap, WordWise and more."
+  },
+  "/bloody-pineapple": {
+    "title": "Bloody Pineapple | Tunaworks",
+    "description": "Bloody Pineapple, a story-driven horror game by Exodeep Studio. A late-night pizza shop, a forbidden topping, and a mistake that shouldn't have been made. Coming soon to Steam."
   }
 }

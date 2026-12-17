@@ -10,6 +10,7 @@ const dist = new URL('../dist/', import.meta.url).pathname
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'))
 const seo = read('../src/seo.json')
 const projects = read('../src/data/projects.json')
+const bp = read('../src/data/bloody-pineapple.json')
 const shell = readFileSync(join(dist, 'index.html'), 'utf8')
 const ORIGIN = 'https://tunaworks.site'
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -18,19 +19,29 @@ const heading = {
   '/': 'Games and web apps, built by Tunahan.',
   '/games': 'Games I made.',
   '/websites': 'Websites and web apps.',
+  '/bloody-pineapple': 'Bloody Pineapple',
 }
 const category = { '/games': 'game', '/websites': 'website' }
 
 function fallback(path) {
-  const list = projects.filter((p) => !category[path] || p.category === category[path])
-  const items = list
-    .map((p) => `<li>${p.url ? `<a href="${esc(p.url)}">${esc(p.title)}</a>` : esc(p.title)}: ${esc(p.description)}</li>`)
-    .join('')
-  return (
-    `<div class="seo-fallback"><nav><a href="/">Home</a> <a href="/games">Games</a> <a href="/websites">Websites</a> ` +
-    `<a href="https://www.tunahanakargul.site">Portfolio</a></nav>` +
-    `<h1>${esc(heading[path])}</h1><p>${esc(seo[path].description)}</p><ul>${items}</ul></div>`
-  )
+  const nav =
+    `<nav><a href="/">Home</a> <a href="/games/">Games</a> <a href="/websites/">Websites</a> ` +
+    `<a href="https://www.tunahanakargul.site">Portfolio</a></nav>`
+  let body
+  if (path === '/bloody-pineapple') {
+    body =
+      `<p>${esc(bp.tagline)} By ${esc(bp.studio)}. ${esc(bp.release)} on Steam.</p>` +
+      bp.sections.map((x) => `<h2>${esc(x.heading)}</h2>${x.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('')}`).join('') +
+      `<h2>Features</h2><ul>${bp.features.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` +
+      `<p>${esc(bp.closing)}</p><p><a href="${esc(bp.steamUrl)}">Bloody Pineapple on Steam</a></p>`
+  } else {
+    const list = projects.filter((p) => !category[path] || p.category === category[path])
+    const items = list
+      .map((p) => `<li>${p.url ? `<a href="${esc(p.url.startsWith('/') ? p.url + '/' : p.url)}">${esc(p.title)}</a>` : esc(p.title)}: ${esc(p.description)}</li>`)
+      .join('')
+    body = `<p>${esc(seo[path].description)}</p><ul>${items}</ul>`
+  }
+  return `<div class="seo-fallback">${nav}<h1>${esc(heading[path])}</h1>${body}</div>`
 }
 
 function page(path, { title, description }, extra = '') {

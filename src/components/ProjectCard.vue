@@ -1,20 +1,24 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { platformLabel, type Project } from '../data/projects'
+import { RouterLink } from 'vue-router'
+import { isInternal, platformLabel, type Project } from '../data/projects'
+import { storyId } from '../ui'
 
 const props = defineProps<{ project: Project; selected?: boolean; eager?: boolean }>()
 
-const isLink = computed(() => !!props.project.url)
+const internal = computed(() => isInternal(props.project.url))
+const isLink = computed(() => !!props.project.url && !internal.value)
 const sameTab = computed(() => props.project.url?.includes('.tunaworks.site'))
 </script>
 
 <template>
   <component
-    :is="isLink ? 'a' : 'div'"
+    :is="internal ? RouterLink : isLink ? 'a' : 'div'"
     class="card"
     :class="{ selected, glow: !!project.glow, archived: project.status === 'archived' }"
     :style="project.glow ? { '--glow': project.glow } : undefined"
-    :href="project.url"
+    :to="internal ? project.url : undefined"
+    :href="isLink ? project.url : undefined"
     :target="isLink && !sameTab ? '_blank' : undefined"
     :rel="isLink && !sameTab ? 'noopener' : undefined"
     :data-id="project.id"
@@ -27,11 +31,13 @@ const sameTab = computed(() => props.project.url?.includes('.tunaworks.site'))
       <div class="head">
         <h3>{{ project.title }}</h3>
         <span v-if="project.status === 'archived'" class="badge">Archived</span>
+        <span v-else-if="project.status === 'soon'" class="badge soon">Coming soon</span>
         <svg v-else class="arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 11l6-6M6 5h5v5" />
         </svg>
       </div>
       <p class="desc">{{ project.description }}</p>
+      <button v-if="project.story" type="button" class="story" @click.stop.prevent="storyId = project.story!">Read the story <span aria-hidden="true">→</span></button>
       <ul class="meta">
         <li class="platform">{{ platformLabel[project.platform] }}</li>
         <li v-for="t in project.tags" :key="t">{{ t }}</li>
@@ -52,7 +58,7 @@ const sameTab = computed(() => props.project.url?.includes('.tunaworks.site'))
   border-radius: 14px;
   transition: border-color 0.2s, background 0.2s, box-shadow 0.3s;
 }
-a.card:hover { border-color: var(--border-strong); background: var(--surface-2); }
+a.card:hover, a.card.router-link-active:hover { border-color: var(--border-strong); background: var(--surface-2); }
 .card.selected { border-color: var(--accent); }
 
 /* special projects: tinted border, soft glow and a light that orbits the edge */
@@ -94,9 +100,12 @@ a.card.glow:hover, .card.glow.selected {
 .head { display: flex; align-items: center; gap: 10px; }
 h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
 .arrow { margin-left: auto; color: var(--muted); transition: transform 0.2s, color 0.2s; }
-a.card:hover .arrow { color: var(--text); transform: translate(2px, -2px); }
+a.card:hover .arrow, .card:hover .arrow { color: var(--text); transform: translate(2px, -2px); }
 
 .badge { margin-left: auto; font-family: var(--font-mono); font-size: 11px; line-height: 1; }
+.badge.soon { color: var(--glow, var(--accent)); border-color: color-mix(in srgb, var(--glow, var(--accent)) 45%, transparent); }
+.story { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; transition: text-decoration-color 0.15s; }
+.story:hover { text-decoration-color: var(--text); }
 .badge { padding: 4px 7px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); }
 
 .desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--muted); }

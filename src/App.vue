@@ -2,11 +2,12 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import CommandPalette from './components/CommandPalette.vue'
+import StoryOverlay from './components/StoryOverlay.vue'
 import ThemeToggle from './components/ThemeToggle.vue'
-import { paletteOpen } from './ui'
+import { paletteOpen, storyId } from './ui'
 
 function onKey(e: KeyboardEvent) {
-  if (paletteOpen.value) return
+  if (paletteOpen.value || storyId.value) return
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
     paletteOpen.value = true
@@ -53,6 +54,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     </footer>
 
     <CommandPalette v-if="paletteOpen" @close="paletteOpen = false" />
+    <StoryOverlay v-if="storyId" />
   </div>
 </template>
 

@@ -1,0 +1,130 @@
+{
+  "title": "Bloody Pineapple",
+  "tagline": "A late-night pizza shop, a forbidden topping, and a mistake that shouldn't have been made.",
+  "studio": "Exodeep Studio",
+  "steamUrl": "https://store.steampowered.com/app/5010980/Bloody_Pineapple/",
+  "release": "Coming soon",
+  "sections": [
+    {
+      "heading": "The night shift",
+      "paragraphs": [
+        "It's just another slow night at the pizza shop. Strange customers, stranger conversations, and one old rule everyone seems to know but nobody explains: never put pineapple on the pizza.",
+        "You've heard the warning. You don't believe it.",
+        "Then someone offers you a lot of money to break it."
+      ]
+    },
+    {
+      "heading": "What starts as ordinary…",
+      "paragraphs": [
+        "Bloody Pineapple begins as an ordinary night — sharp dialogue, oddball customers, and the kind of late-night humor only a graveyard shift can produce."
+      ]
+    },
+    {
+      "heading": "…doesn't stay that way",
+      "paragraphs": [
+        "Once the rule is broken, the shop stops making sense. Reality bends. What follows is a descent into something the game never quite explains — and something you'll have to survive to understand."
+      ]
+    }
+  ],
+  "features": [
+    "A story that unfolds one night at a time",
+    "Atmospheric environments that shift as the night goes on",
+    "Puzzle-solving — some doors don't open for everyone",
+    "A short, focused experience built around one unforgettable shift",
+    "An ending you won't see coming"
+  ],
+  "closing": "Some rules exist for a reason. You're about to find out why.",
+  "details": [
+    [
+      "Developer",
+      "Exodeep Studio"
+    ],
+    [
+      "Publisher",
+      "Exodeep Studio"
+    ],
+    [
+      "Genres",
+      "Action, Adventure, Indie"
+    ],
+    [
+      "Players",
+      "Single-player"
+    ],
+    [
+      "Platforms",
+      "Windows, macOS"
+    ],
+    [
+      "Languages",
+      "English, Turkish"
+    ],
+    [
+      "Release",
+      "Coming soon"
+    ]
+  ],
+  "requirements": {
+    "Minimum": [
+      [
+        "OS",
+        "Windows 10 64 bit"
+      ],
+      [
+        "Processor",
+        "Intel Core i3-4160 / AMD FX-6300"
+      ],
+      [
+        "Memory",
+        "4 GB RAM"
+      ],
+      [
+        "Graphics",
+        "NVIDIA GeForce GTX 660 / AMD Radeon HD 7850 (2 GB VRAM)"
+      ],
+      [
+        "DirectX",
+        "Version 11"
+      ],
+      [
+        "Storage",
+        "2 GB available space"
+      ]
+    ],
+    "Recommended": [
+      [
+        "OS",
+        "Windows 10/11 64-bit"
+      ],
+      [
+        "Processor",
+        "Intel Core i5-6600 / AMD Ryzen 3 1200"
+      ],
+      [
+        "Memory",
+        "8 GB RAM"
+      ],
+      [
+        "Graphics",
+        "NVIDIA GeForce GTX 1050 / AMD Radeon RX 560 (4 GB VRAM)"
+      ],
+      [
+        "DirectX",
+        "Version 12"
+      ],
+      [
+        "Storage",
+        "2 GB available space"
+      ]
+    ]
+  },
+  "screenshots": [
+    "/images/bloody-pineapple/ss1.webp",
+    "/images/bloody-pineapple/ss2.webp",
+    "/images/bloody-pineapple/ss3.webp",
+    "/images/bloody-pineapple/ss4.webp",
+    "/images/bloody-pineapple/ss5.webp"
+  ],
+  "poster": "/images/bloody-pineapple/poster.webp",
+  "trailer": "/media/bloody-pineapple-trailer.mp4"
+}
