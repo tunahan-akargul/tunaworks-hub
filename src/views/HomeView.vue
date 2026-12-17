@@ -25,7 +25,6 @@ const sites = computed(() => projects.value.filter((p) => p.category === 'websit
 <template>
   <div>
     <section class="hero">
-      <div class="grid-bg" aria-hidden="true" />
       <HeroBeams />
       <div class="hero-inner">
         <img class="avatar enter" src="/images/profile.webp" alt="Tunahan Akargül" width="56" height="56" />
@@ -61,17 +60,6 @@ h1 { margin: 0; font-size: clamp(31px, 7vw, 64px); font-weight: 600; line-height
 .w { display: inline-block; animation: word 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(150ms + var(--i) * 80ms) backwards; }
 @keyframes word { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } }
 
-.grid-bg {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 860px;
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 18%, #000 0%, transparent 100%);
-  mask-image: radial-gradient(ellipse 60% 70% at 50% 18%, #000 0%, transparent 100%);
-  pointer-events: none;
-}
 
 .showcase { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 24px 88px; }
 .browse { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 56px; }

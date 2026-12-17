@@ -67,7 +67,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 <template>
   <div class="page">
-    <div class="grid-bg" aria-hidden="true" />
     <header class="intro">
       <p class="eyebrow enter">{{ t(`col.${category}.eyebrow`) }}</p>
       <h1 class="enter" style="--d: 60ms">{{ t(`col.${category}.title`) }}</h1>
@@ -102,17 +101,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .page { position: relative; }
 .enter { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards; }
 
-.grid-bg {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 620px;
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 10%, #000 0%, transparent 100%);
-  mask-image: radial-gradient(ellipse 60% 70% at 50% 10%, #000 0%, transparent 100%);
-  pointer-events: none;
-}
 
 .intro { position: relative; display: flex; flex-direction: column; align-items: center; padding: 150px 24px 44px; text-align: center; }
 .eyebrow { margin: 0 0 14px; font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
