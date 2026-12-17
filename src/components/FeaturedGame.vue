@@ -109,7 +109,7 @@ const { t, path } = useI18n()
   margin: 0;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--glow);
+  color: color-mix(in srgb, var(--glow) 55%, #fff);
 }
 .dot {
   width: 7px;

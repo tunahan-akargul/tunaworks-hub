@@ -8,4 +8,6 @@ import { router } from './router'
 import { vReveal } from './reveal'
 import './style.css'
 
-createApp(App).use(router).directive('reveal', vReveal).mount('#app')
+const app = createApp(App).use(router).directive('reveal', vReveal)
+// first paint already has the page content, so the page does not grow (and shift) after the lazy route chunk arrives
+router.isReady().then(() => app.mount('#app'))
