@@ -79,5 +79,7 @@
   "bp.details": "Detaylar",
   "bp.req": "Sistem gereksinimleri",
   "bp.features": "Özellikler",
-  "bp.close": "Kapat"
+  "bp.close": "Kapat",
+  "menu.open": "Menüyü aç",
+  "menu.close": "Menüyü kapat"
 }

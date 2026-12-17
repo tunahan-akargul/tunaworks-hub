@@ -79,5 +79,7 @@
   "bp.details": "Details",
   "bp.req": "System requirements",
   "bp.features": "Features",
-  "bp.close": "Close"
+  "bp.close": "Close",
+  "menu.open": "Open menu",
+  "menu.close": "Close menu"
 }

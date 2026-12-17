@@ -81,6 +81,8 @@ void main() {
 }`
 
 let raf = 0
+let skip = false
+const lowPower = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 let cleanup: () => void = () => {}
 
 onMounted(() => {
@@ -173,6 +175,8 @@ onMounted(() => {
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame)
     if (!visible) return
+    // phones: draw every other frame, the slabs move slowly enough that nobody can tell
+    if (lowPower && (skip = !skip)) return
     const t = now / 1000
     if (now - lastMove > 2500) {
       // idle: the light slowly wanders on its own

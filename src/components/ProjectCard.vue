@@ -218,4 +218,12 @@ a.card:hover .arrow,
 .platform {
   color: var(--accent);
 }
+
+@media (pointer: coarse) {
+  .story {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
 </style>

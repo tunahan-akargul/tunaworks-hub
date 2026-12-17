@@ -30,6 +30,37 @@ watch(
 const internal = computed(() => isInternal(current.value.url))
 const sameSite = computed(() => isSameSite(current.value.url))
 
+// hover pausing is for mice only: after a tap, touch browsers keep "hover" and would freeze the show
+function hoverPause(e: PointerEvent, on: boolean) {
+  if (e.pointerType === 'mouse') paused.value = on
+}
+
+// horizontal swipe on the picture changes the slide
+let swipeX: number | null = null
+let swiped = false
+function swipeStart(e: PointerEvent) {
+  if (e.pointerType === 'mouse') return
+  swipeX = e.clientX
+  swiped = false
+}
+function swipeEnd(e: PointerEvent) {
+  if (swipeX === null) return
+  const dx = e.clientX - swipeX
+  swipeX = null
+  if (Math.abs(dx) > 40) {
+    swiped = true
+    go(active.value + (dx < 0 ? 1 : -1))
+  }
+}
+// a swipe must not count as a tap on the link underneath
+function swallowSwipeClick(e: MouseEvent) {
+  if (swiped) {
+    e.preventDefault()
+    e.stopPropagation()
+    swiped = false
+  }
+}
+
 const go = (i: number) => (active.value = (i + props.projects.length) % props.projects.length)
 const next = () => go(active.value + 1)
 
@@ -85,8 +116,12 @@ onBeforeUnmount(() => run++)
       :target="current.url && !sameSite ? '_blank' : undefined"
       :rel="current.url && !sameSite ? 'noopener' : undefined"
       :aria-label="current.url ? t('slider.open', { name: current.title }) : undefined"
-      @mouseenter="paused = true"
-      @mouseleave="paused = false"
+      @pointerenter="hoverPause($event, true)"
+      @pointerleave="hoverPause($event, false)"
+      @pointerdown="swipeStart"
+      @pointerup="swipeEnd"
+      @pointercancel="swipeX = null"
+      @click.capture="swallowSwipeClick"
       @focusin="paused = true"
       @focusout="paused = false"
     >
@@ -131,6 +166,19 @@ onBeforeUnmount(() => run++)
           @animationend="next"
         />
       </button>
+    </div>
+
+    <!-- phones: swipe the picture; a counter and one thin progress line replace the dots -->
+    <div class="mini" aria-hidden="true">
+      <span class="count">{{ active + 1 }} / {{ projects.length }}</span>
+      <span class="line">
+        <i
+          :key="active"
+          class="fill"
+          :style="{ animationDuration: `${AUTOPLAY_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }"
+          @animationend="next"
+        />
+      </span>
     </div>
   </section>
 </template>
@@ -275,6 +323,27 @@ p.in {
   background: rgba(10, 11, 14, 0.8);
 }
 
+.mini {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 260px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.mini .line {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  overflow: hidden;
+}
+.stage {
+  touch-action: pan-y;
+}
 .dots {
   display: flex;
   align-items: center;
@@ -317,6 +386,12 @@ p.in {
 }
 
 @media (max-width: 720px) {
+  .dots {
+    display: none;
+  }
+  .mini {
+    display: flex;
+  }
   .viewport {
     aspect-ratio: 4 / 3;
   }

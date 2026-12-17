@@ -1,12 +1,19 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted } from 'vue'
-import { RouterLink, RouterView } from 'vue-router'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { useI18n } from './i18n'
 import CommandPalette from './components/CommandPalette.vue'
+import MobileMenu from './components/MobileMenu.vue'
 import StoryOverlay from './components/StoryOverlay.vue'
 import { paletteOpen, storyId } from './ui'
 
 const { t, path, other, otherPath, lang } = useI18n()
+const route = useRoute()
+const menuOpen = ref(false)
+watch(
+  () => route.fullPath,
+  () => (menuOpen.value = false),
+)
 const rememberLang = () => {
   try {
     localStorage.setItem('lang', other.value)
@@ -68,6 +75,27 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           </button>
           <a class="btn" href="https://www.tunahanakargul.site" target="_blank" rel="noopener">{{ t('nav.portfolio') }}</a>
         </div>
+        <button
+          type="button"
+          class="menu-btn"
+          :aria-label="menuOpen ? t('menu.close') : t('menu.open')"
+          :aria-expanded="menuOpen"
+          @click="menuOpen = !menuOpen"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path v-if="!menuOpen" d="M4 8h16M4 16h16" />
+            <path v-else d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
       </nav>
     </header>
 
@@ -81,6 +109,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       <a href="mailto:tuna.akargul@gmail.com">{{ t('footer.email') }}</a>
     </footer>
 
+    <MobileMenu v-if="menuOpen" @close="menuOpen = false" />
     <CommandPalette v-if="paletteOpen" @close="paletteOpen = false" />
     <StoryOverlay v-if="storyId" />
   </div>
@@ -314,20 +343,45 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   color: var(--text);
 }
 
+.menu-btn {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
 @media (max-width: 760px) {
-  .nav {
-    grid-template-columns: auto 1fr auto;
-    padding-left: 12px;
+  .nav-wrap {
+    z-index: 50; /* above the full-screen menu so the close button stays reachable */
   }
-  .brand span,
-  .btn {
+  .nav {
+    grid-template-columns: 1fr auto;
+    padding: 8px 8px 8px 14px;
+  }
+  .links,
+  .actions {
     display: none;
   }
-  .links {
-    justify-content: center;
+  .menu-btn {
+    display: grid;
   }
-  .links a {
-    padding: 6px 9px;
+  .brand {
+    min-height: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  .footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
   }
 }
 </style>
