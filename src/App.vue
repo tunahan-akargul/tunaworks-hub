@@ -67,8 +67,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <style scoped>
 .shell { position: relative; min-height: 100vh; overflow-x: clip; }
 
-/* three very dark tinted lights that drift slowly behind every page; transform-only, so it stays cheap */
-.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+/* two very dark tinted lights that follow the whole page: emerald from the top-left corner, blue to the
+   bottom-right corner (they scroll with the content), plus a faint teal bridge; transform-only drift */
+.ambient { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .ambient i {
   position: absolute;
   width: 70vmax;
@@ -77,12 +78,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   filter: blur(90px);
   will-change: transform;
 }
-.ambient i:nth-child(1) { top: -30vmax; left: -15vmax; background: rgba(16, 185, 129, 0.13); animation: drift-a 38s ease-in-out infinite alternate; }
-.ambient i:nth-child(2) { bottom: -35vmax; right: -20vmax; background: rgba(30, 90, 200, 0.12); animation: drift-b 46s ease-in-out infinite alternate; }
-.ambient i:nth-child(3) { top: 25vh; left: 35vw; width: 45vmax; height: 45vmax; background: rgba(13, 148, 136, 0.08); animation: drift-c 54s ease-in-out infinite alternate; }
-@keyframes drift-a { to { transform: translate(28vw, 22vh) scale(1.15); } }
-@keyframes drift-b { to { transform: translate(-30vw, -18vh) scale(1.2); } }
-@keyframes drift-c { to { transform: translate(-22vw, 20vh) scale(0.85); } }
+.ambient i:nth-child(1) { top: -30vmax; left: -22vmax; background: rgba(16, 185, 129, 0.075); animation: drift-a 38s ease-in-out infinite alternate; }
+.ambient i:nth-child(2) { bottom: -30vmax; right: -22vmax; background: rgba(30, 90, 200, 0.07); animation: drift-b 46s ease-in-out infinite alternate; }
+.ambient i:nth-child(3) { top: 50%; left: 50%; margin: -22vmax 0 0 -22vmax; width: 44vmax; height: 44vmax; background: rgba(13, 148, 136, 0.035); animation: drift-c 54s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate(10vw, 8vh) scale(1.12); } }
+@keyframes drift-b { to { transform: translate(-10vw, -8vh) scale(1.15); } }
+@keyframes drift-c { to { transform: translate(-8vw, 6vh) scale(0.9); } }
 
 /* nav */
 .nav-wrap { position: fixed; inset: 16px 16px auto; z-index: 20; display: flex; justify-content: center; pointer-events: none; }
