@@ -81,5 +81,9 @@
   "bp.features": "Özellikler",
   "bp.close": "Kapat",
   "menu.open": "Menüyü aç",
-  "menu.close": "Menüyü kapat"
+  "menu.close": "Menüyü kapat",
+  "featured.label": "Çok yakında · Steam",
+  "featured.trailer": "Fragmanı izle",
+  "featured.page": "Oyun sayfasına git",
+  "slider.page": "Oyun sayfası"
 }

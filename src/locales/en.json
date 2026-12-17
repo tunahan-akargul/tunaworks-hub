@@ -81,5 +81,9 @@
   "bp.features": "Features",
   "bp.close": "Close",
   "menu.open": "Open menu",
-  "menu.close": "Close menu"
+  "menu.close": "Close menu",
+  "featured.label": "Coming soon · Steam",
+  "featured.trailer": "Watch trailer",
+  "featured.page": "View game page",
+  "slider.page": "Game page"
 }

@@ -129,6 +129,7 @@ onBeforeUnmount(() => run++)
         <div v-for="(p, i) in projects" :key="p.id" class="slide" :class="{ on: i === active }">
           <FitImage v-if="loaded.has(i)" :src="p.image" :alt="i === active ? `${p.title} ${t('card.shot')}` : ''" eager />
         </div>
+        <span v-if="internal" class="page-pill" aria-hidden="true">{{ t('slider.page') }} →</span>
         <span v-if="current.url" class="go" aria-hidden="true">
           <svg
             viewBox="0 0 16 16"
@@ -398,5 +399,20 @@ p.in {
   p {
     min-height: 5em;
   }
+}
+.page-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(10, 11, 14, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 </style>

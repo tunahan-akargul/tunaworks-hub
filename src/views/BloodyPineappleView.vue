@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { computed } from 'vue'
 import en from '../data/bloody-pineapple.json'
 import tr from '../data/bloody-pineapple.tr.json'
 import { useI18n } from '../i18n'
@@ -18,7 +17,17 @@ function onKey(e: KeyboardEvent) {
   else if (e.key === 'ArrowRight') shot.value = (shot.value + 1) % game.value.screenshots.length
   else if (e.key === 'ArrowLeft') shot.value = (shot.value - 1 + game.value.screenshots.length) % game.value.screenshots.length
 }
-onMounted(() => window.addEventListener('keydown', onKey))
+// "Watch trailer" links here with #trailer: land just below the floating navbar
+function scrollToTrailer() {
+  const el = document.getElementById('trailer')
+  if (location.hash !== '#trailer' || !el) return
+  const y = el.getBoundingClientRect().top + window.scrollY - 96
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
+}
+onMounted(() => {
+  window.addEventListener('keydown', onKey)
+  setTimeout(scrollToTrailer, 350)
+})
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
@@ -37,7 +46,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     </section>
 
     <div class="wrap">
-      <section v-reveal class="trailer">
+      <section id="trailer" v-reveal class="trailer">
         <video :src="game.trailer" :poster="game.poster" controls preload="none" playsinline />
       </section>
 
@@ -232,6 +241,7 @@ h1 {
 }
 
 .trailer {
+  scroll-margin-top: 96px;
   padding: 8px;
   background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--glow) 45%, transparent);

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import FeaturedGame from '../components/FeaturedGame.vue'
 import ProjectCard from '../components/ProjectCard.vue'
 import type { Category } from '../data/projects'
 import { useI18n } from '../i18n'
@@ -23,7 +24,9 @@ const matches = computed(() => {
     return [p.title, p.description, p.platform, ...p.tags].join(' ').toLowerCase().includes(q)
   })
 })
-const live = computed(() => matches.value.filter((p) => p.status !== 'archived'))
+// an upcoming game with its own page gets a banner above the grid
+const featured = computed(() => matches.value.find((p) => p.status === 'soon' && p.url?.startsWith('/')))
+const live = computed(() => matches.value.filter((p) => p.status !== 'archived' && p !== featured.value))
 const archived = computed(() => matches.value.filter((p) => p.status === 'archived'))
 const openable = computed(() => matches.value.filter((p) => p.url))
 const selectedId = computed(() => openable.value[selected.value]?.id)
@@ -98,6 +101,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           :aria-label="t(`col.${category}.search`)"
         />
       </label>
+
+      <FeaturedGame v-if="featured" v-reveal :project="featured" :selected="selectedId === featured.id" />
 
       <TransitionGroup v-if="live.length" name="list" tag="div" class="grid" :class="{ wide: category === 'website' }">
         <ProjectCard v-for="(p, i) in live" :key="p.id" v-reveal :project="p" :selected="selectedId === p.id" :eager="i < 2" />
