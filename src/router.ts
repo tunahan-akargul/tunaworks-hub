@@ -23,5 +23,5 @@ router.afterEach((to) => {
   const { title, description } = to.meta as { title: string; description: string }
   document.title = title
   document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-  document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://tunaworks.site${to.path === '/' ? '/' : to.path.replace(/\/$/, '')}`)
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://tunaworks.site${to.path.endsWith('/') ? to.path : `${to.path}/`}`)
 })

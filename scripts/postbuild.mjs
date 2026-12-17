@@ -34,7 +34,8 @@ function fallback(path) {
 }
 
 function page(path, { title, description }, extra = '') {
-  const url = `${ORIGIN}${path === '/' ? '/' : path}`
+  // GitHub Pages serves /games as a 301 to /games/, so the trailing slash is the real URL
+  const url = `${ORIGIN}${path === '/' ? '/' : `${path}/`}`
   return shell
     .replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(description)}"`)
@@ -60,7 +61,7 @@ writeFileSync(join(dist, '404.html'), notFound)
 
 const today = new Date().toISOString().slice(0, 10)
 const urls = Object.keys(seo)
-  .map((p) => `  <url><loc>${ORIGIN}${p === '/' ? '/' : p}</loc><lastmod>${today}</lastmod></url>`)
+  .map((p) => `  <url><loc>${ORIGIN}${p === '/' ? '/' : `${p}/`}</loc><lastmod>${today}</lastmod></url>`)
   .join('\n')
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
 
