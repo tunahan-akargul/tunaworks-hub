@@ -75,7 +75,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   width: 100%;
-  max-width: 720px;
+  max-width: 880px;
   padding: 8px 8px 8px 16px;
   background: color-mix(in srgb, var(--bg) 78%, transparent);
   backdrop-filter: blur(14px);
@@ -94,8 +94,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
   animation: swirl 5s linear infinite;
 }
+.nav:hover::before { opacity: 1; }
 @keyframes swirl { to { --swirl: 360deg; } }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -0.02em; font-size: 15px; }
 .brand img { border-radius: 6px; }
