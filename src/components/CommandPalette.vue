@@ -123,7 +123,6 @@ onBeforeUnmount(() => {
           <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
         </svg>
         <input ref="input" v-model="query" type="text" placeholder="Search projects, links and actions" autocomplete="off" spellcheck="false" aria-label="Command palette search" />
-        <kbd class="key">esc</kbd>
       </div>
 
       <div ref="list" class="list">
