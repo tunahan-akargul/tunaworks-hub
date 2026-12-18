@@ -180,6 +180,13 @@ h2 {
   background: var(--surface-2);
 }
 
+/* the art box is wider than the 16:9 image on desktop: fill it (only the image's black top/bottom margins are cut) */
+@media (min-width: 861px) {
+  .art :deep(.fit img) {
+    object-fit: cover;
+  }
+}
+
 @media (max-width: 860px) {
   .feature {
     grid-template-columns: 1fr;
