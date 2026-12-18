@@ -311,7 +311,7 @@ p.in {
   height: 32px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
-  background: rgba(10, 11, 14, 0.5);
+  background: rgba(22, 27, 34, 0.5);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fff;
@@ -321,7 +321,7 @@ p.in {
 }
 .stage.link:hover .go {
   transform: translate(2px, -2px);
-  background: rgba(10, 11, 14, 0.8);
+  background: rgba(22, 27, 34, 0.8);
 }
 
 .mini {
@@ -408,7 +408,7 @@ p.in {
   padding: 7px 12px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
-  background: rgba(10, 11, 14, 0.55);
+  background: rgba(22, 27, 34, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fff;

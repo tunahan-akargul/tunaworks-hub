@@ -423,7 +423,7 @@ dd {
   height: 40px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
-  background: rgba(10, 11, 14, 0.6);
+  background: rgba(22, 27, 34, 0.6);
   color: #fff;
   cursor: pointer;
 }

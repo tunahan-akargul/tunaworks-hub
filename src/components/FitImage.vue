@@ -16,7 +16,7 @@ defineProps<{ src: string; alt: string; eager?: boolean }>()
   inset: 0;
   display: block;
   overflow: hidden;
-  background: #07080a;
+  background: var(--bg);
 }
 .fit::before {
   content: '';

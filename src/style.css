@@ -1,22 +1,25 @@
 :root {
-  --bg: #07080a;
-  --surface: #0d0e11;
-  --surface-2: #131418;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --bg: #161b22;
+  --surface: #1b222b;
+  --surface-2: #232b36;
+  --border: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
   --text: #f4f4f5;
-  --muted: #8b8f98;
+  --muted: #a3a9b4;
   --accent: #34d399;
   --slab-deep: #033d2a;
   --slab-mid: #0a9a6b;
   --slab-hi: #3ee0a8;
   --btn-fg: #0b0c0e;
   --btn-bg: #f2f2f3;
-  --key-bg: linear-gradient(#1b1c21, #131418);
+  --key-bg: linear-gradient(#2c3541, #232b36);
   --grid: rgba(255, 255, 255, 0.05);
   --key-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 -1px 0 rgba(0, 0, 0, 0.5) inset, 0 1px 2px rgba(0, 0, 0, 0.5);
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --amb-1: rgba(16, 185, 129, 0.26);
+  --amb-2: rgba(30, 90, 200, 0.245);
+  --amb-3: rgba(13, 148, 136, 0.12);
   color-scheme: dark;
 }
 

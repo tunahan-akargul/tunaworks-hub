@@ -82,7 +82,7 @@ const { t, path } = useI18n()
   padding-left: 3px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
-  background: rgba(10, 11, 14, 0.55);
+  background: rgba(22, 27, 34, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #fff;
@@ -92,7 +92,7 @@ const { t, path } = useI18n()
 }
 .feature:hover .play {
   transform: scale(1.08);
-  background: color-mix(in srgb, var(--glow) 55%, rgba(10, 11, 14, 0.6));
+  background: color-mix(in srgb, var(--glow) 55%, rgba(22, 27, 34, 0.6));
 }
 
 .text {
